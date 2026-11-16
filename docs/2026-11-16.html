@@ -1,0 +1,87 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>컴퓨터교육·AI교육 주간 브리핑</title><style>
+  /* Gmail은 CSS 변수(var())를 제거한다. 색은 전부 literal로 쓴다. */
+  body{font:16px/1.75 -apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic',sans-serif;
+       max-width:720px;margin:0 auto;padding:32px 20px;color:#1f2328;background:#fff;
+       word-break:keep-all}   /* 한글이 단어 중간에서 끊기지 않게 */
+  h1{font-size:1.7rem;letter-spacing:-.02em;margin:0 0 .2em}
+  h2{font-size:1.2rem;margin:2.4em 0 .8em;padding-bottom:.35em;border-bottom:2px solid #d8dee4}
+  li{margin:.45em 0}
+  strong{font-weight:650;color:#0b1117}
+  a{color:#0969da}
+  table{border-collapse:collapse;width:100%;font-size:.94em}
+  td,th{border:1px solid #d8dee4;padding:7px 11px;text-align:left}
+  th{background:#f6f8fa}
+
+  /* 본문에서 쓰는 강조 */
+  .key{background:#fff3c4;padding:0 .18em;border-radius:2px}          /* 형광펜 */
+  .num{font-family:ui-monospace,Consolas,monospace;font-size:.92em;color:#57606a}
+  .callout{border-left:4px solid #0969da;background:#f2f7fd;padding:.9em 1.1em;
+           margin:1.5em 0;border-radius:0 6px 6px 0}
+  .warn{border-left:4px solid #bf8700;background:#fff8e6;padding:.9em 1.1em;
+        margin:1.5em 0;border-radius:0 6px 6px 0}
+
+  figure{margin:1.9em 0;text-align:center}
+  figure svg{max-width:100%;height:auto}
+  figcaption{font-size:.88em;color:#57606a;margin-top:.7em;text-align:center}
+
+  @media (prefers-color-scheme:dark){
+    body{background:#0d1117;color:#e6edf3}
+    h2{border-color:#30363d} strong{color:#fff} a{color:#58a6ff}
+    td,th{border-color:#30363d} th{background:#161b22}
+    .key{background:#4a3a00;color:#ffe9a8}
+    .callout{background:#0d1d2e;border-color:#388bfd}
+    .warn{background:#2b2100;border-color:#d29922}
+    .num,figcaption{color:#9198a1}
+  }
+
+  /* 브라우저 Ctrl+P -> PDF 저장용 */
+  @page{margin:2cm}
+  @media print{
+    body{background:#fff;color:#000;max-width:none;padding:0}
+    a{color:#000;text-decoration:underline}
+    figure,li,tr{break-inside:avoid} h2{break-after:avoid}
+  }
+</style></head><body><h1>컴퓨터교육·AI교육 주간 브리핑</h1><p style="color:#666">2026-11-16</p><p style="font-size:.9em"><a href="https://cyeons.github.io/cia_research/2026-11-16.html">웹에서 보기 / PDF로 저장</a></p><h2>이번 주 흐름</h2>
+<p>이번 주 급상승 토픽 중 실제 연구 흐름과 밀접한 의미 있는 주제는 다음과 같습니다.</p>
+<ul>
+  <li><strong>intelligent tutoring systems (지능형 튜터링 시스템, lift 1.6)</strong>: K-12 및 초등 수학·특수교육 환경에서 지능형 튜터링 시스템(ITS)과 적응형 학습 도구의 효과성을 실증적으로 검증하고 메타분석하려는 리뷰 논문들이 집중되며 주목을 받았습니다.</li>
+  <li><strong>educational robotics (교육용 로봇공학, lift 1.5)</strong>: 초등학생 및 특수학급 아동의 컴퓨팅 사고력(CT)과 문제해결력을 기르기 위한 도구로서 교구 로봇의 실제적 학습 효과와 인지 부하 문제를 짚어보는 연구들이 축적되며 상승세를 보였습니다.</li>
+  <li><strong>gamification (게이미피케이션, lift 2.1)</strong>: lift 수치는 2배 이상 높게 나타났으나, 이번 주 수치가 3건에 불과해 통계적 모수가 적어 일시적인 튐(우연)일 가능성을 배제할 수 없습니다. 다만 AI 기반 초등 STEM 활동 및 인터랙티브 교육 환경에서 학생 몰입도를 높이는 주요 학습 전략 중 하나로 지속해서 언급되고 있습니다.</li>
+</ul>
+
+<h2>큰 그림 — 리뷰·메타분석</h2>
+<ul>
+  <li>
+    <a href="https://arxiv.org/pdf/2511.04997">Do Intelligent Tutoring Systems Benefit K-12 Students? A Meta-Analysis and Evaluation of Heterogeneity of Treatment Effects in the U.S.</a> — Journal of Research on Educational Effectiveness, 2026, 피인용 6회<br>
+    미국 K-12 학교를 대상으로 한 18개 연구(79개 효과크기)를 선별해 지능형 튜터링 시스템(ITS)의 중재 효과를 메타분석했습니다. ITS는 전반적으로 유의미한 학습 효과(g = 0.274)를 보였으며 초등과 중학교 간 차이는 크지 않았으나, 완전한 문제 풀이 예시(worked-out examples) 제공 여부와 중재 기간 등이 효과의 크기를 좌우하는 핵심 조절 변인으로 종합되었습니다.
+  </li>
+  <li>
+    <a href="https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/jcal.70365">Research Trends of Artificial Intelligence‐Facilitated Computational Thinking in K‐12 STEM : A Systematic Review Through the Lens of Activity Theory</a> — Journal of Computer Assisted Learning, 2026, 피인용 0회<br>
+    PRISMA 지침에 따라 2017년부터 2025년 사이 발표된 SSCI 학술지 논문 57편을 활동이론 관점에서 체계적으로 분석했습니다. AI를 활용한 K-12 컴퓨팅 사고력(CT) 연구의 주요 대상은 초등학생이었으며, 도구로는 전문가 시스템과 로봇공학이, 학습 전략으로는 탐구학습과 게이미피케이션이 결합되어 인지적 문제해결력 신장에 초점을 맞추고 있음을 종합적으로 확인했습니다.
+  </li>
+  <li>
+    <a href="https://doi.org/10.1145/3856208.3856232">A Systematic Review of Computational Thinking Assessment Practices in Primary Classrooms</a> — Koli Calling International Conference on Computing Education Research, 2026, 피인용 0회<br>
+    2019년부터 2026년까지 발표된 초등 교실 대상의 실증 연구 52편을 바탕으로 컴퓨팅 사고력 평가 전략을 검토했습니다. 기존 연구들이 주로 일회성 지필 테스트를 통한 알고리즘·조건문 등 프로그래밍 개념의 총괄평가에 치우쳐 있었으며, 끈기나 땜장이질(tinkering) 같은 학습 과정과 메타인지적 실천을 다면적으로 포착하는 형성평가는 여전히 체계화되지 못했다고 결론지었습니다.
+  </li>
+</ul>
+
+<h2>읽을 만한 논문 5편</h2>
+<p>이번 주 해외 신규 논문 풀 중 초등학생 대상성과 교실 현장 적용성을 갖춘 논문은 1편이며, 억지로 편수를 채우지 않고 해당 기준을 통과한 1편만 제시합니다.</p>
+<ul>
+  <li>
+    <a href="https://www.researchsquare.com/article/rs-11511339/latest.pdf">Beyond Fixed Roles: Overlapping Cyberbullying Perpetration, Victimization, and Witnessing in Primary School Pupils</a> — Research Square, 2026<br>
+    <strong>쉽게 말하면</strong>: 초등학생 353명을 대상으로 디지털 사이버불링 경험을 조사해 가해, 피해, 목격 행동이 명확히 분리되는지 알아보았습니다. 그 결과 관련 경험이 있는 학생 중 62.4%가 둘 이상의 역할을 동시에 경험하고 있었으며, 특히 피해를 본 학생이 가해자가 되기도 하는 등 역할 간 중복과 연관성이 꽤 컸습니다.<br>
+    <strong>교실에 주는 시사점</strong>: 초등 교사는 사이버 폭력 및 디지털 생활지도 시 학생들을 고정된 '가해자'나 '피해자'로 단순 이분화해 접근하기보다, 피해 경험이 가해 행동으로 이어지는 다중 역할 특성을 고려하여 통합적인 예방 교육과 상담을 설계해야 합니다. 다만 이 연구는 사전 설문 데이터에 기반한 단일 시점 조사이며 역할 구분의 잠재적 측정 구조가 완전히 규명되지 않았다는 한계가 있습니다.
+  </li>
+</ul>
+
+<h2>이론적 배경 후보</h2>
+<p>여러 신규 논문이 동시에 인용하는 문헌은 해당 학문 분야의 공통 전제이자 핵심 이론적 틀을 보여줍니다. 그러나 이번 주에는 2편 이상의 신규 논문에서 동시에 중복 인용된 공통 문헌이 없습니다(자료 부족).</p>
+
+<h2>국내 동향</h2>
+<p>한국컴퓨터교육학회 신규 논문 11편의 제목 분석 결과, 초등 분야에서는 <a href="https://doi.org/10.32431/kace.2026.29.10.010">XAI 기반 학습 도구 활용 수업 프로그램이 초등학생의 AI 리터러시에 미치는 영향</a>과 <a href="https://doi.org/10.32431/kace.2026.29.10.002">AI 챗봇과 온라인 저지를 활용한 초등 SW영재의 알고리즘 오류 인식: 학습 성찰 기록 분석</a> 등 설명가능한 AI(XAI)와 챗봇 도구를 접목한 실천 연구가 관찰됩니다.</p>
+<p>또한 <a href="https://doi.org/10.32431/kace.2026.29.10.007">생성형 AI 활용 교양 컴퓨팅 수업에서 예비 초등교사의 서술형 답안과 수업 활동 기록 간 불일치의 방향 분석</a>과 <a href="https://doi.org/10.32431/kace.2026.29.10.004">RAG 기반 수업 과정안 자동 피드백 시스템에 대한 예비교사의 인식 탐색</a>처럼 예비교사 대상 연구가 활발하며, <a href="https://doi.org/10.32431/kace.2026.29.10.005">고등학생의 객체지향 프로그래밍 교육을 위한 생성형 AI 기반 프롬프트 설계</a> 및 <a href="https://doi.org/10.32431/kace.2026.29.10.001">프롬프트 기반 컴퓨팅 사고(PBCT) 모형 기초 연구</a>, <a href="https://doi.org/10.32431/kace.2026.29.10.011">초중등 양자컴퓨팅 교육을 위한 내용체계 설계</a> 등 프롬프트 엔지니어링과 양자컴퓨팅 교육 체계로 외연을 넓히는 흐름을 보여줍니다. 해외 학계가 지능형 튜터링 시스템(ITS) 효과 검증이나 다면적 컴퓨팅 사고 평가 체계 구축에 집중하는 반면, 국내는 생성형 AI 기반 프롬프트 활용 및 XAI 리터러시 프로그램 설계에 상대적으로 높은 관심을 보이고 있습니다.</p>
+
+<h2>KERIS 디지털교육 동향</h2>
+<p>최신호는 여전히 226호입니다: <a href="https://www.keris.or.kr/common/fileDownload.do?fileKey=fe41e5ba73b40764c4b3a3ee074a6d03&dwlTy=pblcte">[통권 226호] 2026 KERIS 디지털교육 글로벌 동향 리포트</a> (13.7MB)</p>
+<p>정독하려면 내려받아 eli5.py에 넣으세요.</p></body></html>
