@@ -1,0 +1,118 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>컴퓨터교육·AI교육 주간 브리핑</title><style>
+  /* Gmail은 CSS 변수(var())를 제거한다. 색은 전부 literal로 쓴다. */
+  body{font:16px/1.75 -apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic',sans-serif;
+       max-width:720px;margin:0 auto;padding:32px 20px;color:#1f2328;background:#fff;
+       word-break:keep-all}   /* 한글이 단어 중간에서 끊기지 않게 */
+  h1{font-size:1.7rem;letter-spacing:-.02em;margin:0 0 .2em}
+  h2{font-size:1.2rem;margin:2.4em 0 .8em;padding-bottom:.35em;border-bottom:2px solid #d8dee4}
+  li{margin:.45em 0}
+  strong{font-weight:650;color:#0b1117}
+  a{color:#0969da}
+  table{border-collapse:collapse;width:100%;font-size:.94em}
+  td,th{border:1px solid #d8dee4;padding:7px 11px;text-align:left}
+  th{background:#f6f8fa}
+
+  /* 본문에서 쓰는 강조 */
+  .key{background:#fff3c4;padding:0 .18em;border-radius:2px}          /* 형광펜 */
+  .num{font-family:ui-monospace,Consolas,monospace;font-size:.92em;color:#57606a}
+  .callout{border-left:4px solid #0969da;background:#f2f7fd;padding:.9em 1.1em;
+           margin:1.5em 0;border-radius:0 6px 6px 0}
+  .warn{border-left:4px solid #bf8700;background:#fff8e6;padding:.9em 1.1em;
+        margin:1.5em 0;border-radius:0 6px 6px 0}
+
+  figure{margin:1.9em 0;text-align:center}
+  figure svg{max-width:100%;height:auto}
+  figcaption{font-size:.88em;color:#57606a;margin-top:.7em;text-align:center}
+
+  @media (prefers-color-scheme:dark){
+    body{background:#0d1117;color:#e6edf3}
+    h2{border-color:#30363d} strong{color:#fff} a{color:#58a6ff}
+    td,th{border-color:#30363d} th{background:#161b22}
+    .key{background:#4a3a00;color:#ffe9a8}
+    .callout{background:#0d1d2e;border-color:#388bfd}
+    .warn{background:#2b2100;border-color:#d29922}
+    .num,figcaption{color:#9198a1}
+  }
+
+  /* 브라우저 Ctrl+P -> PDF 저장용 */
+  @page{margin:2cm}
+  @media print{
+    body{background:#fff;color:#000;max-width:none;padding:0}
+    a{color:#000;text-decoration:underline}
+    figure,li,tr{break-inside:avoid} h2{break-after:avoid}
+  }
+</style></head><body><h1>컴퓨터교육·AI교육 주간 브리핑</h1><p style="color:#666">2026-11-30</p><p style="font-size:.9em"><a href="https://cyeons.github.io/cia_research/2026-11-30.html">웹에서 보기 / PDF로 저장</a></p><h2>이번 주 흐름</h2>
+<p>이번 주 급상승 토픽에서는 일시적인 수치 튐 현상과 실제 연구 트렌드가 뚜렷하게 구분됩니다.</p>
+<ul>
+  <li><strong>Design Education and Practice (lift 7.2)</strong>: 평소 대비 상승 배수(lift)가 가장 높게 나타났으나, 주간 발생 건수가 4건(연간 29건)에 불과합니다. 이는 분야 전반의 구조적 확산이라기보다는 특정 학술지나 학술대회의 특집호 발간에 따른 일시적 노이즈(우연)일 가능성이 큽니다.</li>
+  <li><strong>PBL 및 비판적 사고 (lift 1.7~2.0)</strong>: Problem and Project Based Learning(lift 1.8)과 critical thinking(lift 1.7)이 동반 상승했습니다. 신규 논문들에서 확인되듯, 생성형 AI 환경에서 단순 지식 습득을 넘어 허위정보를 판별하고 주도적으로 문제를 해결하도록 돕는 수업 설계 연구가 늘어난 흐름과 맞닿아 있습니다.</li>
+  <li><strong>교육용 로보틱스 및 알고리즘 사고 (lift 1.6)</strong>: educational robotics(lift 1.6)와 algorithmic thinking(lift 1.6)의 상승세는 피지컬 컴퓨팅 및 언플러그드 활동을 초등 저학년의 컴퓨팅 사고력 발달과 연계하려는 실천적 관심이 꾸준히 유지되고 있음을 보여줍니다.</li>
+  <li><strong>디지털 리터러시 (lift 1.4)</strong>: Digital literacy in education은 주간 11건(연간 402건)으로 높은 절대 연구량을 유지하며 상승했습니다. AI 시대를 맞이해 초등학생의 디지털 안전, 미디어 판별, 디지털 직관 형성을 다루는 연구들이 집중되는 양상입니다.</li>
+</ul>
+
+<h2>큰 그림 — 리뷰·메타분석</h2>
+<p>K-12 및 초등 교육과 직결되며 검색 DB와 선정 기준이 명확한 신뢰도 높은 연구 3편을 선별했습니다.</p>
+<ul>
+  <li>
+    <strong><a href="https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/jcal.70365">Research Trends of Artificial Intelligence‐Facilitated Computational Thinking in K‐12 STEM: A Systematic Review Through the Lens of Activity Theory</a></strong> — Journal of Computer Assisted Learning, 2026, 인용 0회
+    <p><strong>무엇을 정리했나</strong>: PRISMA 프레임워크를 기반으로 2017년부터 2025년까지 발간된 SSCI 저널 논문 57편을 활동이론(Activity Theory) 관점에서 체계적으로 분석했습니다. K-12 STEM 분야에서 AI를 활용한 컴퓨팅 사고력 연구의 주 대상은 초등학생이었으며, 주로 로보틱스와 전문가 시스템을 학습 도구로 활용해 탐구 및 게임화 전략으로 인지적 문제해결력을 향상시키는 데 집중되어 있음을 규명했습니다.</p>
+  </li>
+  <li>
+    <strong><a href="https://arxiv.org/pdf/2511.04997">Do Intelligent Tutoring Systems Benefit K-12 Students? A Meta-Analysis and Evaluation of Heterogeneity of Treatment Effects in the U.S.</a></strong> — Journal of Research on Educational Effectiveness, 2026, 인용 9회
+    <p><strong>무엇을 정리했나</strong>: 미국 K-12 학교를 대상으로 한 지능형 튜터링 시스템(ITS) 연구 18편(79개 효과크기)을 메타분석하여 시스템 도입의 타당성과 효과 크기 편차를 분석했습니다. ITS는 전반적으로 학생의 학업 성취에 통계적으로 유의미한 긍정적 효과(g = 0.274)를 보였으며, 초등학교와 중학교 간 효과 차이는 크지 않았으나 '예제(worked-out examples) 제공 여부'와 '중재 기간'이 효과를 좌우하는 핵심 조절 변인임을 밝혔습니다.</p>
+  </li>
+  <li>
+    <strong><a href="https://doi.org/10.3390/educsci16122031">Mapping Cyberbullying and Digital Risks Among Primary School Students: A Systematic Review of Forms, Assessment Methods, and Preventive Interventions (2020–2025)</a></strong> — Education Sciences, 2026, 인용 0회
+    <p><strong>무엇을 정리했나</strong>: Scopus DB를 활용해 2020년부터 2025년 사이 초등학생(만 6~12세)의 사이버 괴롭힘 및 디지털 위험을 다룬 실증 연구 47편을 종합 분석했습니다. 연구들은 예방 교육을 통해 학생들의 지식·공감도·인식은 높일 수 있었으나 이것이 실제 괴롭힘 행동의 감소로 직결된다는 실증적 증거는 제한적이었으며, 단순 설문조사를 넘어 발달 수준에 맞춘 행동 관찰 중심의 질적 평가 도구가 필요하다고 결론지었습니다.</p>
+  </li>
+</ul>
+
+<h2>읽을 만한 논문 5편</h2>
+<p>초등 교실 수업, 정보 윤리, 디지털 웰빙 기준을 충족하는 실증 및 교수학적 제안 논문 4편입니다(기준 미달 연구 제외).</p>
+<ul>
+  <li>
+    <strong>[수업] <a href="https://journals.upol.cz/Magister/article/download/942/678">Kódování bez obrazovky v primárním vzdělávání jako strategie rozvoje informatického myšlení žáků 1.–3. ročníku základní školy</a></strong> — Magister., 2026
+    <p><strong>쉽게 말하면</strong>: 초등학교 1~3학년 학생들에게 컴퓨터 화면 없이 그리드 매트, 화살표 기호, 조작 교구만 사용하는 언플러그드 코딩 활동을 시키며 컴퓨팅 사고력 발달 과정을 살펴봤습니다. 디바이스 노출 없이도 신체 조작과 협력 놀이를 통해 공간 지각, 규칙 계획, 오류 수정 능력이 충분히 길러지는 것을 확인했습니다.</p>
+    <p><strong>교실에 주는 시사점</strong>: 스크린 타임 증가나 기기 부족을 걱정하는 저학년 교실에서 기기 없이 바닥 매트와 블록만으로 알고리즘과 디버깅 개념을 도입할 수 있습니다. 단, 이 연구는 교실 수업 사례 기반의 이론적 고찰 논문이므로 정량적인 인지 발달 효과 크기를 단정하기는 어렵습니다.</p>
+  </li>
+  <li>
+    <strong>[윤리·정보판별] <a href="https://www.ijiet.org/vol16/IJIET-V16N3-2531.pdf">Effects of Generative AI-Assisted Media Literacy Instruction on Learning Achievement and Cognitive Load among Elementary School Students</a></strong> — International Journal of Information and Education Technology, 2026
+    <p><strong>쉽게 말하면</strong>: 초등 고학년 56명을 대상으로 한 그룹은 생성형 AI 챗봇을, 다른 그룹은 기존 팩트체크 웹사이트 검색을 쓰게 하여 허위정보(가짜뉴스) 판별 수업을 진행해 보았습니다. 그 결과 AI 챗봇을 활용한 학생들이 가짜뉴스를 식별하는 능력이 훨씬 크게 향상되었고 인지적 부담도 상대적으로 덜 느꼈습니다.</p>
+    <p><strong>교실에 주는 시사점</strong>: 긴 글 읽기나 키워드 검색 능력이 부족한 초등학생에게 생성형 AI를 대화형 팩트체크 보조 도구로 붙여주면 검색 스트레스를 낮추며 비판적 미디어 판별 훈련을 시킬 수 있습니다. 다만 표본이 56명으로 소규모 준실험 연구라는 한계가 있습니다.</p>
+  </li>
+  <li>
+    <strong>[웰빙·안전] <a href="https://journals.proindex.uz/index.php/JIESR/article/view/3030">Developing “Digital Intuition” in Primary School Students: A New Generation of Digital Safety Pedagogy</a></strong> — Journal of Innovation in Education and Social Research, 2025
+    <p><strong>쉽게 말하면</strong>: 초등학생들이 디지털 환경의 위험 상황(개인정보 요구, 유해 콘텐츠 등)에서 복잡한 규칙을 떠올리기 전에 빠르고 독립적으로 위험을 감지하도록 돕는 '디지털 직관' 교육법을 탐색했습니다. 멀티미디어 과제와 디지털 게임, AI 튜터를 결합한 상황 기반 시뮬레이션을 제공했을 때 학생들의 자율적 판단력이 촉진됨을 논의했습니다.</p>
+    <p><strong>교실에 주는 시사점</strong>: 교실에서 단순히 "모르는 사람의 링크를 누르지 말라"는 금지형 규칙을 외우게 하기보다, 모의 상황 게임을 통해 직관적으로 위험 징후를 판별하는 체험형 예방 지도가 효과적입니다. 다만 구체적인 실험 통계 데이터보다는 교수학적 프레임워크와 방법론 제안에 초점이 맞춰져 있습니다.</p>
+  </li>
+  <li>
+    <strong>[웰빙·안전] <a href="https://revistas.uece.br/index.php/nutrivisa/article/download/18213/15127">Associação entre tempo de tela e indicadores antropométricos de adiposidade em escolares de uma escola pública</a></strong> — Nutrivisa Revista de Nutrição e Vigilância em Saúde, 2026
+    <p><strong>쉽게 말하면</strong>: 공립 초등학교 6~12세 학생들을 대상으로 하루 스크린 이용 시간과 비만·체지방 지표 간의 관계를 측정해 보았습니다. 조사 대상 아동의 하루 스크린 이용 시간 중앙값은 약 5시간(305분)에 달했으며, 특히 하루 2시간을 초과해 스마트폰을 사용하는 학생일수록 체중, BMI, 허리둘레가 유의미하게 높았습니다.</p>
+    <p><strong>교실에 주는 시사점</strong>: 디지털 도구를 활용한 과제를 설계할 때 학생들의 총 스크린 사용 시간을 고려해야 하며, 특히 학급 생활지도 및 학부모 상담 시 2시간 이상의 무분별한 스마트폰 사용이 신체 발달에 미치는 부정적 영향을 안내할 객관적 근거로 쓸 수 있습니다. 단, 단면 관찰 연구이므로 스크린 타임과 비만 간의 인과관계를 완전히 규명한 것은 아닙니다.</p>
+  </li>
+</ul>
+
+<h2>이론적 배경 후보</h2>
+<p>여러 신규 논문이 동시에 인용하는 문헌은 연구 분야의 공통 전제와 개념적 기틀을 보여주는 중요한 지표입니다.</p>
+<p>자료 부족 (이번 주 분석 데이터셋 내 공통인용 문헌 정보가 없습니다.)</p>
+
+<h2>국내 동향</h2>
+<p>이번 주 한국컴퓨터교육학회(2026년 게재) 논문 목록에서는 '생성형 AI의 구체적 현장 적용'과 'AI 리터러시'에 연구가 강하게 집중되어 있습니다.</p>
+<ul>
+  <li><a href="https://doi.org/10.32431/kace.2026.29.10.001">프롬프트 기반 컴퓨팅 사고(PBCT) 모형 기초 연구</a></li>
+  <li><a href="https://doi.org/10.32431/kace.2026.29.10.005">고등학생의 객체지향 프로그래밍 교육을 위한 생성형 AI 기반 프롬프트 설계</a></li>
+  <li><a href="https://doi.org/10.32431/kace.2026.29.10.002">AI 챗봇과 온라인 저지를 활용한 초등 SW영재의 알고리즘 오류 인식: 학습 성찰 기록 분석</a></li>
+  <li><a href="https://doi.org/10.32431/kace.2026.29.10.010">XAI 기반 학습 도구 활용 수업 프로그램이 초등학생의 AI 리터러시에 미치는 영향</a></li>
+  <li><a href="https://doi.org/10.32431/kace.2026.29.10.007">생성형 AI 활용 교양 컴퓨팅 수업에서 예비 초등교사의 서술형 답안과 수업 활동 기록 간 불일치의 방향 분석</a></li>
+  <li><a href="https://doi.org/10.32431/kace.2026.29.10.004">RAG 기반 수업 과정안 자동 피드백 시스템에 대한 예비교사의 인식 탐색</a></li>
+  <li><a href="https://doi.org/10.32431/kace.2026.29.10.009">디버깅 수업 설계를 위한 카오스 엔지니어링 기반의 체계적 디버깅 절차 개발</a></li>
+  <li><a href="https://doi.org/10.32431/kace.2026.29.10.011">초중등 양자컴퓨팅 교육을 위한 내용체계 설계</a></li>
+  <li><a href="https://doi.org/10.32431/kace.2026.29.10.006">청소년의 생성형 AI 이용 동기가 AI 리터러시에 미치는 영향: 학교 교육 경험의 매개효과를 중심으로</a></li>
+  <li><a href="https://doi.org/10.32431/kace.2026.29.10.008">대학생의 생성형 AI 리터러시 교육 요구 분석과 대학 교육의 시사점: K대학 사례를 중심으로</a></li>
+  <li><a href="https://doi.org/10.32431/kace.2026.29.10.003">AI 전환시대 대학 교수자의 매체 선정 및 활용 탐색: 학습생태계 관점의 질적 다중사례연구</a></li>
+</ul>
+<p><strong>동향 분석</strong>: 해외 동향이 언플러그드 코딩, 로보틱스, 디지털 안전 등 초등학생의 발달 단계와 신체·정서적 영향에 폭넓게 분산되어 있는 반면, 국내 연구는 <em>초등 SW영재의 AI 챗봇 활용</em>, <em>설명가능한 인공지능(XAI) 리터러시</em>, <em>프롬프트 기반 컴퓨팅 사고(PBCT)</em>, <em>RAG 기반 수업 피드백</em> 등 최신 AI 기술 모델을 교육과정에 접목하고 교원 및 학생의 리터러시를 측정하려는 공학적·교수학적 시도가 매우 집약적으로 나타납니다.</p>
+
+<h2>KERIS 디지털교육 동향</h2>
+<p>최신호는 여전히 226호입니다: <a href="https://www.keris.or.kr/common/fileDownload.do?fileKey=fe41e5ba73b40764c4b3a3ee074a6d03&dwlTy=pblcte">[통권 226호] 2026 KERIS 디지털교육 글로벌 동향 리포트</a> (13.7MB)</p>
+<p>정독하려면 내려받아 eli5.py에 넣으세요.</p></body></html>
