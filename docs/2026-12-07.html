@@ -1,0 +1,94 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>컴퓨터교육·AI교육 주간 브리핑</title><style>
+  /* Gmail은 CSS 변수(var())를 제거한다. 색은 전부 literal로 쓴다. */
+  body{font:16px/1.75 -apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic',sans-serif;
+       max-width:720px;margin:0 auto;padding:32px 20px;color:#1f2328;background:#fff;
+       word-break:keep-all}   /* 한글이 단어 중간에서 끊기지 않게 */
+  h1{font-size:1.7rem;letter-spacing:-.02em;margin:0 0 .2em}
+  h2{font-size:1.2rem;margin:2.4em 0 .8em;padding-bottom:.35em;border-bottom:2px solid #d8dee4}
+  li{margin:.45em 0}
+  strong{font-weight:650;color:#0b1117}
+  a{color:#0969da}
+  table{border-collapse:collapse;width:100%;font-size:.94em}
+  td,th{border:1px solid #d8dee4;padding:7px 11px;text-align:left}
+  th{background:#f6f8fa}
+
+  /* 본문에서 쓰는 강조 */
+  .key{background:#fff3c4;padding:0 .18em;border-radius:2px}          /* 형광펜 */
+  .num{font-family:ui-monospace,Consolas,monospace;font-size:.92em;color:#57606a}
+  .callout{border-left:4px solid #0969da;background:#f2f7fd;padding:.9em 1.1em;
+           margin:1.5em 0;border-radius:0 6px 6px 0}
+  .warn{border-left:4px solid #bf8700;background:#fff8e6;padding:.9em 1.1em;
+        margin:1.5em 0;border-radius:0 6px 6px 0}
+
+  figure{margin:1.9em 0;text-align:center}
+  figure svg{max-width:100%;height:auto}
+  figcaption{font-size:.88em;color:#57606a;margin-top:.7em;text-align:center}
+
+  @media (prefers-color-scheme:dark){
+    body{background:#0d1117;color:#e6edf3}
+    h2{border-color:#30363d} strong{color:#fff} a{color:#58a6ff}
+    td,th{border-color:#30363d} th{background:#161b22}
+    .key{background:#4a3a00;color:#ffe9a8}
+    .callout{background:#0d1d2e;border-color:#388bfd}
+    .warn{background:#2b2100;border-color:#d29922}
+    .num,figcaption{color:#9198a1}
+  }
+
+  /* 브라우저 Ctrl+P -> PDF 저장용 */
+  @page{margin:2cm}
+  @media print{
+    body{background:#fff;color:#000;max-width:none;padding:0}
+    a{color:#000;text-decoration:underline}
+    figure,li,tr{break-inside:avoid} h2{break-after:avoid}
+  }
+</style></head><body><h1>컴퓨터교육·AI교육 주간 브리핑</h1><p style="color:#666">2026-12-07</p><p style="font-size:.9em"><a href="https://cyeons.github.io/cia_research/2026-12-07.html">웹에서 보기 / PDF로 저장</a></p><h2>이번 주 흐름</h2>
+<ul>
+  <li><strong>educational robotics (주간 10건, 평소 대비 3.9배)</strong>: 로봇을 활용한 컴퓨팅 사고력(CT) 및 프로그래밍 교육 연구가 꾸준히 누적되는 가운데, 이번 주에는 자폐 스펙트럼 등 특수교육 대상 초등학생이나 일반 초등 교실에서 교육용 로봇이 인지 부하와 문제 해결력에 미치는 실제적 효과를 엄밀하게 검증하려는 체계적 고찰들이 맞물리며 높은 빈도를 보였습니다.</li>
+  <li><strong>K-12 students (주간 3건, 평소 대비 4.5배) &amp; curriculum integration (주간 4건, 평소 대비 4.1배)</strong>: 인공지능 및 디지털 도구를 초등을 포함한 K-12 정규 교육과정(수학, 과학, 지리 등)에 어떻게 접목할 것인가에 대한 논의가 확대되었습니다. 기후변화 가짜뉴스 판별이나 과학 수업 설계 지원, 수학 기반 CT 함양 등 특정 교과 맥락과 결합된 교육과정 통합 연구들이 주목받고 있습니다.</li>
+  <li><strong>experiential learning (주간 3건, 평소 대비 5.6배) &amp; teacher preparation (주간 3건, 평소 대비 4.7배)</strong>: 수치상 lift가 매우 높게 나타났으나, 절대적인 주간 논문 수가 각각 3건에 불과하여 통계적 변동이나 특정 학술대회·특별호 발행에 따른 일시적 현상(우연)일 가능성이 큽니다. 다만 초등 교사의 AI·온라인 안전 지도 역량 및 현장 실습형 교원 연수의 필요성을 강조하는 신규 논문들의 배경 문제의식과는 맥락이 닿아 있습니다.</li>
+</ul>
+
+<h2>큰 그림 — 리뷰·메타분석</h2>
+<ul>
+  <li>
+    <a href="https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/jcal.70365">Research Trends of Artificial Intelligence‐Facilitated Computational Thinking in K‐12 STEM: A Systematic Review Through the Lens of Activity Theory</a> — Journal of Computer Assisted Learning, 2026년, 0회 인용.
+    <p><strong>무엇을 정리했나</strong>: PRISMA 지침에 따라 2017년부터 2025년까지 발표된 SSCI 학술지 논문 57편을 활동이론(Activity Theory) 및 의미연결망 분석(ENA) 틀로 정밀 분석했습니다. 그 결과 AI 기반 K-12 STEM 연구의 주 대상은 초등학생이었으며 주로 전문가 시스템과 로봇을 활용한 2~6개월 단위의 탐구·게임화 학습이 인지적 문제 해결력 향상에 긍정적 영향을 미쳤음을 종합적으로 확인했습니다.</p>
+  </li>
+  <li>
+    <a href="https://doi.org/10.3390/educsci16122031">Mapping Cyberbullying and Digital Risks Among Primary School Students: A Systematic Review of Forms, Assessment Methods, and Preventive Interventions (2020–2025)</a> — Education Sciences, 2026년, 0회 인용.
+    <p><strong>무엇을 정리했나</strong>: Scopus DB에서 2020년부터 2025년 사이 6~12세 초등학생의 사이버불링 및 디지털 위험을 다룬 실증 연구 47편을 추출하여 위험 유형, 평가 도구, 예방 중재를 검토했습니다. 단순 설문 위주의 지식·공감 향상 중재가 실제 사이버불링 행동 감소로 직접 이어졌는지는 입증이 부족하다고 지적하며, 초등 발달 단계에 맞춘 구체적 행동 관찰 기반 평가와 학교 현장 중심 예방책이 필요하다는 판단을 내렸습니다.</p>
+  </li>
+  <li>
+    <a href="https://ijlter.org/index.php/ijlter/article/download/19267/pdf_1">Artificial Intelligence in Primary Mathematics Learning: Tools, Outcomes, and Pedagogical Strategies—A Systematic Review (2019–2026)</a> — International Journal of Learning Teaching and Educational Research, 2026년, 0회 인용.
+    <p><strong>무엇을 정리했나</strong>: Scopus, WoS, ERIC, SpringerLink에서 2019년부터 2026년까지의 문헌 615건 중 선정 기준을 통과한 초등 수학 AI 활용 실증 연구 19편을 PRISMA 지침으로 종합했습니다. 지능형 튜터링 시스템과 적응형 피드백 도구가 학업 성취에 기여할 잠재력은 있으나, 성과는 기술 자체보다 교사의 수업 매개 방식과 교육과정 연계 수준에 전적으로 좌우된다고 결론지었습니다.</p>
+  </li>
+</ul>
+
+<h2>읽을 만한 논문 5편</h2>
+<ul>
+  <li>
+    <a href="https://opus.bibliothek.uni-augsburg.de/opus4/files/134354/Laemmer_Diss.pdf">Fake news on climate change from a geography education perspective primary school students' conceptions of climate change and fake news, and their evaluation skills</a> — 2026년. [갈래: 윤리·정보판별]
+    <br><strong>쉽게 말하면</strong>: 초등학생들이 기후변화와 관련된 허위정보를 어떻게 이해하고 판별하는지 알아보려고 학생 면담과 그림 분석, 가짜뉴스 평가 과제를 수행하게 했더니, 기후변화에 대한 사전 개념 수준에 따라 가짜뉴스를 무비판적으로 수용하는 유형부터 논리적으로 검증하는 유형까지 평가 전략 차이가 꽤 컸습니다.
+    <br><strong>교실에 주는 시사점</strong>: 초등 미디어 리터러시 수업을 할 때 단순 '출처 확인하기' 규칙만 가르칠 것이 아니라, 해당 교과(환경·과학)의 기초 개념 이해도가 뒷받침되어야 허위정보 판별 능력이 작동한다는 점을 반영해 교과 융합형 판별 수업을 설계할 수 있습니다. 단, 독일 초등학생 대상의 질적 면담·과제 분석이므로 일반화에는 신중할 필요가 있습니다.
+  </li>
+  <li>
+    <a href="https://www.mrjournal.ro/docs/R2/56jmr5p.pdf">Beyond Screen Time: A Mixed-Methods Content Analysis of What Primary-School Children Watch</a> — Journal of Media Research, 2026년. [갈래: 웰빙·안전]
+    <br><strong>쉽게 말하면</strong>: 초등 3~5학년 학생 52명을 대상으로 자주 보는 미디어를 조사하고 48개 콘텐츠를 분석해 봤더니, 학생들은 혼자 있을 때 유튜브 게임 방송이나 고연령가 시리즈를 주로 보았고 욕설과 폭력, 인플루언서 마케팅에 무방비하게 노출되어 있었습니다.
+    <br><strong>교실에 주는 시사점</strong>: 학부모 상담 및 생활지도 시 "하루에 몇 시간 봤는가" 식의 단순 스크린 타임 제한 지도에서 벗어나, 학생이 실제로 시청하는 렛츠플레이(게임 방송) 영상 속 비속어와 상업광고를 스스로 비판적으로 인식하도록 돕는 '콘텐츠 중심 지도'로 전환해야 합니다. 체코 초등학생 포커스 그룹 및 지명된 콘텐츠 중심의 내용분석 연구라는 한계가 있습니다.
+  </li>
+  <li>
+    <a href="https://ijmra.in/v9i11/Doc/62.pdf">Factors Influencing Online Safety Interaction Skills Education from Primary School Teachers’ Perspectives: An Exploratory Factor Analysis</a> — INTERNATIONAL JOURNAL OF MULTIDISCIPLINARY RESEARCH AND ANALYSIS, 2026년. [갈래: 웰빙·안전]
+    <br><strong>쉽게 말하면</strong>: 초등학생의 온라인 안전 상호작용 지도에 영향을 주는 핵심 요인을 확인하고자 초등 교사 402명에게 설문을 실시해 탐색적 요인분석을 해봤더니, 학생 인식, 행동 습관과 함께 '학교와 가정의 지원'이 하나의 단일 요인으로 강하게 묶였습니다.
+    <br><strong>교실에 주는 시사점</strong>: 초등 디지털 안전 및 사이버 위험 예방 지도는 학교의 독립된 수업만으로는 효과를 내기 어렵고 가정과의 연계 알림 및 학부모 지침 공유가 필수적이라는 점을 교실 지도 계획에 반영해야 합니다. 베트남 초등 교사 대상 설문 연구이며 설문 문항 기반 척도 도출에 머물렀다는 한계가 있습니다.
+  </li>
+</ul>
+<p><em>※ 기준 충족 안내: 수업(수업 설계·도구 적용 실증) 갈래의 해외 신규 문헌은 이번 주 수집 데이터 중 초등 대상성 및 교실 시사점 요건을 만족하는 연구가 없어 3편만 선정했습니다.</em></p>
+
+<h2>이론적 배경 후보</h2>
+<p>이번 주 신규 문헌들이 공통으로 다수 인용한 핵심 문헌 데이터가 제공되지 않았습니다(자료 부족). 공통 인용 문헌이 식별되지 않는 주간은 연구 주제가 여러 세부 영역으로 분산되어 공통된 이론적 전제가 형성되는 단계임을 시사합니다.</p>
+
+<h2>국내 동향</h2>
+<p>한국컴퓨터교육학회 최신 논문 목록에서는 초등학생의 생성형 AI 사용 경험과 AI 관심도가 디지털 역량 격차에 미치는 영향을 다룬 실증 연구(<a href="https://doi.org/10.32431/kace.2026.29.11.007">초등학생의 디지털 격차: 생성형 AI 사용 경험과 인공지능 관심도에 따른 디지털 역량 차이</a>)와 학교급별 AI 교육 요구를 비교한 연구(<a href="https://doi.org/10.32431/kace.2026.29.11.002">초·중·고 학생의 AI 교육 요구 분석: 학교급별 비교를 중심으로</a>)가 확인됩니다. 또한 AI 기반 문해력 학습 시스템(<a href="https://doi.org/10.32431/kace.2026.29.11.003">인지적 전환시점 기반 다차원 스캐폴딩 문해력 학습 시스템의 설계 및 사용성 평가</a>), AI 문제 은행 시스템(<a href="https://doi.org/10.32431/kace.2026.29.11.004">거절 피드백 기반 출제 지침을 활용한 AI 문제 은행 시스템의 설계와 구현</a>) 등 현장 지원 기술 개발 연구와 함께 교과서 분석(<a href="https://doi.org/10.32431/kace.2026.29.11.006">2022 개정 고등학교 인공지능 기초 교과서의 인공지능의 사회적 영향 영역에 대한 탐구적 경향 분석</a>), STEAM 지도서 성취기준 분석(<a href="https://doi.org/10.32431/kace.2026.29.11.005">융합교육(STEAM) 교사용 지도서의 성취기준 반영 판정 분석: 코더 간 불일치의 발생 경계를 중심으로</a>), 퀀텀 리터러시 정책 제언(<a href="https://doi.org/10.32431/kace.2026.29.11.008">퀀텀 리터러시의 재정의와 정책 제언: 일본의 ‘퀀텀 네이티브’ 육성 전략에 대한 내러티브 리뷰</a>), 필수화 정책 인식(<a href="https://doi.org/10.32431/kace.2026.29.11.001">정보교육 필수화에 따른 대학 신입생의 컴퓨팅사고력 인식 분석</a>) 등 제도·정책 관련 논의가 활발합니다. 해외 동향이 초등 교과 내 AI·로봇 기반 CT 함양 및 위험 예방 실증에 집중된 것과 비교할 때, 국내는 현장 적용을 위한 구체적 시스템 개발과 국가 교육과정 개정에 따른 요구 분석 및 교재 연구에 큰 무게가 실려 있습니다.</p>
+
+<h2>KERIS 디지털교육 동향</h2>
+<p>최신호는 여전히 226호입니다. <a href="https://www.keris.or.kr/common/fileDownload.do?fileKey=fe41e5ba73b40764c4b3a3ee074a6d03&amp;dwlTy=pblcte">[통권 226호] 2026 KERIS 디지털교육 글로벌 동향 리포트</a> (13.7mb). 정독하려면 내려받아 eli5.py에 넣으세요.</p></body></html>
