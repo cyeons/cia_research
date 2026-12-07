@@ -1,0 +1,421 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>답을 내주는 AI는 연습 점수만 올렸다: 고등학교 수학 현장실험</title><style>
+  /* Gmail은 CSS 변수(var())를 제거한다. 색은 전부 literal로 쓴다. */
+  body{font:16px/1.75 -apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic',sans-serif;
+       max-width:720px;margin:0 auto;padding:32px 20px;color:#1f2328;background:#fff;
+       word-break:keep-all}   /* 한글이 단어 중간에서 끊기지 않게 */
+  h1{font-size:1.7rem;letter-spacing:-.02em;margin:0 0 .2em}
+  h2{font-size:1.2rem;margin:2.4em 0 .8em;padding-bottom:.35em;border-bottom:2px solid #d8dee4}
+  li{margin:.45em 0}
+  strong{font-weight:650;color:#0b1117}
+  a{color:#0969da}
+  table{border-collapse:collapse;width:100%;font-size:.94em}
+  td,th{border:1px solid #d8dee4;padding:7px 11px;text-align:left}
+  th{background:#f6f8fa}
+
+  /* 본문에서 쓰는 강조 */
+  .key{background:#fff3c4;padding:0 .18em;border-radius:2px}          /* 형광펜 */
+  .num{font-family:ui-monospace,Consolas,monospace;font-size:.92em;color:#57606a}
+  .callout{border-left:4px solid #0969da;background:#f2f7fd;padding:.9em 1.1em;
+           margin:1.5em 0;border-radius:0 6px 6px 0}
+  .warn{border-left:4px solid #bf8700;background:#fff8e6;padding:.9em 1.1em;
+        margin:1.5em 0;border-radius:0 6px 6px 0}
+
+  figure{margin:1.9em 0;text-align:center}
+  figure svg{max-width:100%;height:auto}
+  figcaption{font-size:.88em;color:#57606a;margin-top:.7em;text-align:center}
+
+  @media (prefers-color-scheme:dark){
+    body{background:#0d1117;color:#e6edf3}
+    h2{border-color:#30363d} strong{color:#fff} a{color:#58a6ff}
+    td,th{border-color:#30363d} th{background:#161b22}
+    .key{background:#4a3a00;color:#ffe9a8}
+    .callout{background:#0d1d2e;border-color:#388bfd}
+    .warn{background:#2b2100;border-color:#d29922}
+    .num,figcaption{color:#9198a1}
+  }
+
+  /* 브라우저 Ctrl+P -> PDF 저장용 */
+  @page{margin:2cm}
+  @media print{
+    body{background:#fff;color:#000;max-width:none;padding:0}
+    a{color:#000;text-decoration:underline}
+    figure,li,tr{break-inside:avoid} h2{break-after:avoid}
+  }
+</style></head><body><h1>답을 내주는 AI는 연습 점수만 올렸다: 고등학교 수학 현장실험</h1><p style="color:#666">2026-12-07</p><p style="font-size:.9em">원문: <a href="https://www.pnas.org/doi/10.1073/pnas.2422633122">https://www.pnas.org/doi/10.1073/pnas.2422633122</a></p>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2f5f3;
+  --ink:#1a2320;
+  --muted:#55625c;
+  --rule:#c6d1cb;
+  --grid:rgba(36,96,128,.08);
+  --guard:#1c7656;
+  --pen:#b5321f;
+  --hl:#f4df6a;
+  --tint:#e3ede7;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#131a17;
+    --ink:#e3e9e2;
+    --muted:#97a69e;
+    --rule:#33423b;
+    --grid:rgba(214,232,222,.055);
+    --guard:#5fc79b;
+    --pen:#ff8068;
+    --hl:rgba(238,210,84,.30);
+    --tint:#1a2520;
+  }
+}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"IBM Plex Sans KR",system-ui,sans-serif;
+  font-size:17px;
+  line-height:1.75;
+  counter-reset:sec;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+}
+p,ul,ol,table,h2,h3,.callout,.warn{max-width:65ch}
+figure{max-width:46rem}
+h2,h3{text-wrap:balance;line-height:1.35}
+p{text-wrap:pretty}
+h2{
+  font-size:1.5rem;font-weight:700;letter-spacing:-.01em;
+  margin:3.2rem 0 1rem;padding-top:.9rem;
+  border-top:2px solid var(--ink);
+}
+h2::before{
+  counter-increment:sec;
+  content:counter(sec,decimal-leading-zero);
+  display:block;
+  font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;
+  color:var(--guard);letter-spacing:.08em;margin-bottom:.2rem;
+}
+h3{
+  font-size:1.12rem;font-weight:700;margin:2.2rem 0 .6rem;
+  padding-left:.7rem;border-left:3px solid var(--rule);
+}
+ul,ol{padding-left:1.3rem}
+li{margin:.35rem 0}
+li::marker{color:var(--guard)}
+strong{font-weight:700}
+.key{
+  background:linear-gradient(transparent 55%,var(--hl) 55%);
+  padding:0 .1em;font-weight:500;
+}
+.num{
+  font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.94em;
+  color:var(--guard);font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.callout{
+  margin:1.2rem 0;padding:.9rem 1.1rem;
+  background:var(--tint);border-left:4px solid var(--guard);
+  font-size:1.08rem;font-weight:500;line-height:1.6;
+}
+.warn{
+  margin:1.2rem 0;padding:.6rem 0 .6rem 1rem;
+  border-left:3px solid var(--pen);
+}
+.warn::before{
+  content:"주의";display:block;
+  font-family:"IBM Plex Mono",monospace;font-size:.75rem;font-weight:600;
+  letter-spacing:.1em;color:var(--pen);margin-bottom:.15rem;
+}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:.55rem .7rem;border-bottom:1px solid var(--rule)}
+th{font-weight:700;white-space:nowrap;border-bottom:2px solid var(--ink)}
+figure{
+  margin:1.6rem 0;padding:1rem 1rem .7rem;
+  color:var(--ink);
+  border:1px solid var(--rule);
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+figure svg{display:block;width:100%;height:auto;font-family:"IBM Plex Sans KR",system-ui,sans-serif}
+figcaption{
+  margin-top:.7rem;padding-top:.55rem;border-top:1px dashed var(--rule);
+  font-size:.92rem;color:var(--muted);line-height:1.6;
+}
+</style>
+
+<h2>그림으로 보는 핵심</h2>
+<p>튀르키예의 한 고등학교에서 학생 1,000명 가까이를 학급 단위로 세 무리에 나눴다. 첫째 무리는 교과서와 필기만으로 연습 문제를 풀었다. 둘째 무리는 ChatGPT와 거의 같은 'GPT Base'를 썼고 셋째 무리는 교사들이 설계한 'GPT Tutor'를 썼다. 연습이 끝나면 세 무리 모두 책과 노트북을 덮고 혼자 시험을 봤다.</p>
+
+<figure>
+<svg viewBox="0 0 680 300" role="img" aria-label="연습 때는 GPT Base가 48퍼센트, GPT Tutor가 127퍼센트 높았지만 AI 없이 본 시험에서는 GPT Base가 17퍼센트 낮고 GPT Tutor는 차이가 없었다">
+<text x="20" y="34" font-size="15" font-weight="700" fill="currentColor">연습 · AI 사용</text>
+<text x="20" y="72" font-size="15" fill="currentColor">GPT Base</text>
+<rect x="260" y="54" width="96" height="26" fill="currentColor" opacity="0.32"/>
+<text x="366" y="72" font-size="15" fill="currentColor">+48%</text>
+<text x="20" y="112" font-size="15" fill="currentColor">GPT Tutor</text>
+<rect x="260" y="94" width="254" height="26" fill="currentColor" opacity="0.32"/>
+<text x="524" y="112" font-size="15" fill="currentColor">+127%</text>
+<text x="20" y="164" font-size="15" font-weight="700" fill="currentColor">시험 · AI 없이</text>
+<text x="20" y="202" font-size="15" fill="currentColor">GPT Base</text>
+<rect x="226" y="184" width="34" height="26" fill="#d29922"/>
+<text x="216" y="202" font-size="15" font-weight="700" fill="#d29922" text-anchor="end">−17%</text>
+<text x="20" y="242" font-size="15" fill="currentColor">GPT Tutor</text>
+<rect x="259" y="224" width="3" height="26" fill="currentColor"/>
+<text x="272" y="242" font-size="15" fill="currentColor">≈ 0 (차이 없음)</text>
+<line x1="260" y1="44" x2="260" y2="262" stroke="currentColor" stroke-width="1.5"/>
+<text x="260" y="286" font-size="14" fill="currentColor" text-anchor="middle">통제집단 = 0</text>
+</svg>
+<figcaption>막대는 통제집단(교과서·필기만 쓴 반) 평균보다 얼마나 높거나 낮은지를 나타낸다. AI가 옆에 있을 때는 둘 다 크게 올랐다. AI를 치우자 GPT Base 반만 통제집단 밑으로 내려갔다.</figcaption>
+</figure>
+<p>이 논문의 결과는 이 그림 하나에 다 들어 있다. 연습 점수와 시험 점수가 <strong>서로 반대 방향</strong>으로 움직였다. AI 덕에 연습을 잘 풀었다는 사실이 배웠다는 증거가 되지 못한 셈이다. GPT Tutor는 시험에서 손해를 보지 않았지만 그렇다고 통제집단보다 나아지지도 않았다.</p>
+
+<figure>
+<svg viewBox="0 0 680 320" role="img" aria-label="연습 점수는 내 힘과 AI가 해 준 몫을 더한 것이고 시험 점수는 내 힘만 남는다. 그 내 힘이 통제집단 수준보다 낮다">
+<defs><marker id="pa2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<line x1="60" y1="260" x2="640" y2="260" stroke="currentColor" stroke-width="1.5"/>
+<rect x="110" y="60" width="130" height="130" fill="#3b82f6" fill-opacity="0.28" stroke="#3b82f6" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="175" y="130" font-size="15" fill="currentColor" text-anchor="middle">AI가 해 준 몫</text>
+<rect x="110" y="190" width="130" height="70" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.5"/>
+<text x="175" y="230" font-size="15" fill="currentColor" text-anchor="middle">내 힘</text>
+<text x="175" y="288" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">연습 점수</text>
+<line x1="262" y1="150" x2="410" y2="150" stroke="currentColor" stroke-width="2" marker-end="url(#pa2)"/>
+<text x="336" y="138" font-size="15" fill="currentColor" text-anchor="middle">AI를 치우면</text>
+<rect x="430" y="60" width="130" height="130" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 5" opacity="0.5"/>
+<text x="495" y="130" font-size="15" fill="currentColor" text-anchor="middle" opacity="0.6">빈자리</text>
+<rect x="430" y="190" width="130" height="70" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.5"/>
+<text x="495" y="230" font-size="15" fill="currentColor" text-anchor="middle">내 힘</text>
+<line x1="420" y1="168" x2="600" y2="168" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 4"/>
+<text x="606" y="173" font-size="14" fill="currentColor">통제집단</text>
+<text x="495" y="288" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">시험 점수</text>
+</svg>
+<figcaption>개념도다. 높이는 실제 수치가 아니다. 연습 점수에는 AI가 대신 해 준 몫이 섞여 있고 시험은 그 몫을 빼고 '내 힘'만 잰다. GPT Base 반은 연습 시간을 AI 몫으로 채운 탓에 내 힘이 통제집단보다 덜 쌓였다.</figcaption>
+</figure>
+<p>저자들은 이것을 <span class="key">목발(crutch)</span>에 빗댄다. 목발을 짚으면 당장은 잘 걷는다. 그러나 다리 힘은 그만큼 덜 붙고 목발을 치우는 순간 그 차이가 드러난다. 연습 시간에 문제를 직접 붙들고 씨름하는 과정이 곧 배움인데 GPT Base는 그 과정을 통째로 건너뛰게 해 줬다.</p>
+
+<figure>
+<svg viewBox="0 0 700 330" role="img" aria-label="GPT Base는 요청을 받으면 풀이를 통째로 주고 학생은 받아 적는다. GPT Tutor는 교사 풀이를 품고 힌트만 주며 학생이 직접 풀어 보고 다시 확인을 요청한다">
+<defs>
+<marker id="pa3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+<marker id="pa3g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2da44e"/></marker>
+</defs>
+<text x="20" y="36" font-size="15" font-weight="700" fill="currentColor">GPT Base</text>
+<rect x="20" y="52" width="110" height="48" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="75" y="82" font-size="15" fill="currentColor" text-anchor="middle">문제</text>
+<line x1="130" y1="76" x2="208" y2="76" stroke="currentColor" stroke-width="1.5" marker-end="url(#pa3)"/>
+<text x="169" y="66" font-size="14" fill="currentColor" text-anchor="middle">답 알려줘</text>
+<rect x="210" y="52" width="140" height="48" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="280" y="82" font-size="15" fill="currentColor" text-anchor="middle">GPT-4</text>
+<line x1="350" y1="76" x2="428" y2="76" stroke="currentColor" stroke-width="1.5" marker-end="url(#pa3)"/>
+<text x="389" y="66" font-size="14" fill="currentColor" text-anchor="middle">풀이 통째로</text>
+<rect x="430" y="52" width="120" height="48" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="490" y="82" font-size="15" fill="currentColor" text-anchor="middle">받아 적기</text>
+<text x="566" y="72" font-size="14" fill="currentColor">스스로 풀</text>
+<text x="566" y="92" font-size="14" fill="currentColor">기회 없음</text>
+<text x="20" y="186" font-size="15" font-weight="700" fill="currentColor">GPT Tutor</text>
+<rect x="20" y="202" width="110" height="48" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="75" y="232" font-size="15" fill="currentColor" text-anchor="middle">문제</text>
+<line x1="130" y1="226" x2="208" y2="226" stroke="currentColor" stroke-width="1.5" marker-end="url(#pa3)"/>
+<text x="169" y="216" font-size="14" fill="currentColor" text-anchor="middle">도와줘</text>
+<rect x="210" y="202" width="140" height="48" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="280" y="222" font-size="15" fill="currentColor" text-anchor="middle">GPT-4</text>
+<text x="280" y="242" font-size="14" fill="currentColor" text-anchor="middle">+ 교사 풀이</text>
+<line x1="350" y1="226" x2="428" y2="226" stroke="#2da44e" stroke-width="2.5" marker-end="url(#pa3g)"/>
+<text x="389" y="216" font-size="14" font-weight="700" fill="#2da44e" text-anchor="middle">힌트만</text>
+<rect x="430" y="202" width="120" height="48" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="490" y="232" font-size="15" fill="currentColor" text-anchor="middle">직접 풀어 봄</text>
+<path d="M490,250 L490,290 L280,290 L280,254" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#pa3)"/>
+<text x="385" y="314" font-size="14" fill="currentColor" text-anchor="middle">맞았는지 확인</text>
+<text x="566" y="222" font-size="14" fill="currentColor">스스로 푼</text>
+<text x="566" y="242" font-size="14" fill="currentColor">경험 남음</text>
+</svg>
+<figcaption>두 튜터는 같은 GPT-4를 쓴다. 달랐던 것은 프롬프트(AI에게 미리 주는 지시문) 하나다. GPT Tutor에는 교사가 쓴 풀이와 흔한 실수가 들어 있었고 답 대신 힌트만 주라는 지시가 붙어 있었다.</figcaption>
+</figure>
+<p>두 조건이 갈라진 지점은 모델이 아니라 설계다. 학생이 "답 알려줘"라고 하면 GPT Base는 풀이를 다 내준다. GPT Tutor는 답을 감추고 다음 한 걸음만 알려 준다. 학생은 직접 풀어 본 뒤 맞았는지 다시 묻는다. 이 고리가 GPT Tutor 쪽에서만 돌았다.</p>
+
+<figure>
+<svg viewBox="0 0 680 280" role="img" aria-label="첫 세션에서 문제를 그대로 붙이거나 답을 달라고 한 비율은 첫 메시지 기준 GPT Base 56퍼센트, GPT Tutor 42퍼센트, 전체 문제 기준 67퍼센트와 37퍼센트였다">
+<text x="20" y="34" font-size="15" font-weight="700" fill="currentColor">첫 세션 · 첫 메시지</text>
+<text x="20" y="66" font-size="15" fill="currentColor">GPT Base</text>
+<rect x="200" y="48" width="224" height="24" fill="currentColor" opacity="0.32"/>
+<text x="434" y="66" font-size="15" fill="currentColor">56%</text>
+<text x="20" y="100" font-size="15" fill="currentColor">GPT Tutor</text>
+<rect x="200" y="82" width="168" height="24" fill="currentColor" opacity="0.32"/>
+<text x="378" y="100" font-size="15" fill="currentColor">42%</text>
+<text x="20" y="148" font-size="15" font-weight="700" fill="currentColor">첫 세션 · 전체 문제</text>
+<text x="20" y="180" font-size="15" fill="currentColor">GPT Base</text>
+<rect x="200" y="162" width="268" height="24" fill="currentColor" opacity="0.32"/>
+<text x="478" y="180" font-size="15" fill="currentColor">67%</text>
+<text x="20" y="214" font-size="15" fill="currentColor">GPT Tutor</text>
+<rect x="200" y="196" width="148" height="24" fill="#2da44e"/>
+<text x="358" y="214" font-size="15" font-weight="700" fill="#2da44e">37%</text>
+<line x1="200" y1="40" x2="200" y2="230" stroke="currentColor" stroke-width="1.5"/>
+<text x="20" y="262" font-size="14" fill="currentColor">문제를 그대로 붙이거나 답을 달라고 한 비율</text>
+</svg>
+<figcaption>GPT Base 반은 첫 세션 문제 셋 가운데 둘에서 문제를 그대로 붙여 넣거나 답부터 달라고 했다. GPT Tutor 반은 그 비율이 절반 가까이로 낮았다.</figcaption>
+</figure>
+<p>학생들이 AI를 어떻게 썼는지는 채팅 기록에 그대로 남아 있다. 저자들은 GPT Base 학생 대다수가 이 도구를 <strong>답을 얻는 데</strong> 썼다고 결론짓는다. 목발 설명은 이 기록을 근거로 한다.</p>
+
+<h2>한눈에</h2>
+<div class="callout">답을 내주는 AI는 연습 점수를 올리면서 실력을 깎았고, 힌트만 주게 설계한 AI는 그 손해를 거의 없앴다.</div>
+<ul>
+<li>ChatGPT형 튜터(GPT Base)를 쓴 반은 연습에서 <span class="num">48%</span> 더 잘 풀었지만 AI 없이 본 시험에서는 통제집단보다 <span class="num">17%</span> 낮았다.</li>
+<li>저자들은 원인을 AI의 오답이 아니라 학생들이 답을 받아 적기만 한 데서 찾는다.</li>
+<li>교사 풀이를 넣고 힌트만 주게 한 GPT Tutor는 시험 손해를 거의 없앴지만 시험 점수를 끌어올리지는 못했다.</li>
+</ul>
+
+<h2>무엇을 다루는 글인가</h2>
+<p>하나의 실험을 보고하는 연구 논문이다. 제목은 "Generative AI without guardrails can harm learning: Evidence from high school mathematics"이다. 2025년 6월 PNAS(미국국립과학원회보) 122권 26호에 실렸다. 저자는 펜실베이니아대 와튼스쿨의 Hamsa Bastani, Osbert Bastani, Alp Sungu를 비롯한 여섯 명이다. 주축은 경영학 중에서도 운영·의사결정 분야 연구자들이고 학교 수학과 소속 한 명이 함께했다.</p>
+<p>저자들이 문제로 삼는 것은 <span class="key">기술 습득(skill acquisition)</span>이다. 생성형 AI는 일을 대신 해 줘서 일을 쉽게 만든다. 그런데 일을 대신 해 주면 사람이 그 일을 하며 쌓았을 경험도 함께 사라진다. 직장에서는 이것이 생산성과 실력 사이의 거래로 나타나고 학교에서는 더 직접적인 문제가 된다. 학교에서는 과제를 해내는 것이 목적이 아니다. 과제를 하면서 배우는 것이 목적이다.</p>
+<p>저자들은 결과가 도구를 어떻게 설계했느냐에 달려 있다고 본다. 그래서 그중에서도 <strong>프롬프트</strong>, 곧 AI에게 미리 깔아 두는 지시문에 초점을 맞춘다. 같은 GPT-4라도 지시문이 달라지면 학생이 겪는 연습이 달라지는지를 보려는 것이다. 이를 위해 학생들을 무작위로 나눠 조건을 비교하는 <span class="key">무작위 대조 실험(RCT)</span>을 실제 학교에서 진행했다.</p>
+<p>다루는 범위는 좁고 분명하다. 고등학교 수학, 수업 바로 뒤에 보는 시험으로 잰 단기 학습, 그리고 두 가지 튜터 설계가 전부다. 몇 주나 몇 달 뒤까지 남는 장기 기억, 다른 과목, 학생이 집에서 혼자 AI를 쓰는 상황은 다루지 않는다. 실험 시점은 2023년 가을이므로 그 뒤에 나온 모델들도 범위 밖이다.</p>
+<table>
+<tr><th>누구에게</th><td>튀르키예의 한 대형 고등학교 9~11학년. 심화반(honors)은 뺐다.</td></tr>
+<tr><th>몇 명</th><td>1,000명 가까이, 약 <span class="num">50</span>개 학급. 분석 단위는 학생×세션 <span class="num">2,848</span>건</td></tr>
+<tr><th>얼마 동안</th><td>2023년 가을학기, 90분 세션 <span class="num">4</span>번. 학년별 수학 교육과정의 약 <span class="num">15%</span> 분량</td></tr>
+<tr><th>무엇을 시켰나</th><td>교사 수업 → 연습(통제 / GPT Base / GPT Tutor 중 하나, 학급 단위 배정) → 책·노트북을 덮고 시험</td></tr>
+<tr><th>무엇을 쟀나</th><td>연습 점수, 시험 점수, 시작·종료 설문, 학생이 AI와 나눈 채팅 전부</td></tr>
+</table>
+<p>세션마다 흐름은 같았다. 먼저 교사가 개념을 설명하고 예제를 풀어 보인다. 다음이 연습 시간인데 조건이 갈리는 곳은 여기뿐이다. 통제 반은 교과서와 필기를 봤고 GPT 반 학생들은 노트북을 한 대씩 받았다. 교사와 연구진 쪽 인력이 교실에서 지켜봤다. 마지막 시험 문제는 연습 문제와 하나씩 짝을 이루며 개념이 같은 문제로 만들었다. 채점은 교사가 만든 채점 기준표(rubric)를 가지고 따로 뽑은 채점자들이 했다.</p>
+<p>분석 계획은 미리 공개해 두었다(사전등록, preregistration). 가장 중요한 비교는 처음부터 '시험 점수'로 정해 두었다. 동의서는 학교가 나눠 주었고 학생은 자기 자료를 넘기지 않겠다고 할 수 있었다. 연구진은 학생이나 학부모를 직접 만나지 않았다.</p>
+
+<h2>원문 따라 읽기</h2>
+<p>이 논문은 결국 두 가지를 말한다. 하나는 <strong>AI 덕에 오른 연습 점수가 배움의 증거가 아니라는 것</strong>이다. 다른 하나는 <strong>그 차이가 학생의 AI 사용 방식에서 나오고 그 사용 방식은 설계로 바꿀 수 있다는 것</strong>이다. 답을 받아 적느냐, 힌트를 받아 직접 푸느냐의 차이다. 분량이 주요 결과 표와 원인 분석 절에 몰려 있고 제목도 이 둘을 압축한 말이어서 이 둘을 기둥으로 본다. 학생 체감, 집단별 차이, 견고성 점검 같은 나머지 절은 첫째 결과가 쉽게 흔들리지 않는다는 것을 보여 주는 곁가지다. 원문에는 절 번호가 없어서 아래에는 제목만 적는다.</p>
+
+<h3>Significance · Abstract — 의의와 초록</h3>
+<p>초록이 결과를 숫자로 먼저 내놓는다. AI를 쓴 연습에서 점수는 GPT Base가 <span class="num">48%</span>, GPT Tutor가 <span class="num">127%</span> 올랐다. AI를 치운 시험에서 GPT Base 반은 통제 반보다 <span class="num">17%</span> 낮았고 GPT Tutor 반은 그 손해가 대부분 사라졌다. 의의(Significance) 단락은 이것을 한 문장으로 정리한다. AI 튜터는 연습을 돕지만 도구가 사라지면 기술 습득이 줄어들 수 있다. 그리고 답 대신 힌트를 주는 안전장치가 그 해를 줄인다.</p>
+
+<h3>Introduction — 서론</h3>
+<p>서론은 자동화가 기술을 깎는다는 오래된 걱정에서 출발한다. 원문이 드는 예는 비행기 자동조종(autopilot)이다. 미국연방항공청(FAA)은 조종사들에게 자동조종이 고장 날 때를 대비해 손으로 조종하는 감각을 유지하라고 권고한다. 자동화가 잘 돌아갈수록 사람이 직접 해 볼 기회는 줄고 정작 기계가 멈췄을 때 대신할 실력이 남지 않는다는 이야기다.</p>
+<p>생성형 AI에서는 이 걱정이 더 커진다고 저자들은 본다. 생성형 AI는 의사 국가시험이나 프로그래밍 대회 문제를 사람 수준으로 푼다. 그러면서도 그럴듯한 거짓을 지어내는 <span class="key">환각(hallucination)</span>이 있다. 그래서 사용자가 결과를 검토해야 하는데 검토하려면 그 일을 할 줄 알아야 한다. 일을 대신 맡길수록 정작 검토할 실력은 약해지는 모순이 생기는 것이다.</p>
+<p>교육 쪽에는 기대도 있다. AI 튜터가 학생의 오개념을 찾아 맞춤 힌트를 줄 수 있다는 기대다. 하지만 저자들은 노트북 보급이나 아이패드 보급 같은 앞선 사례를 들며 기기를 넣는 것만으로는 결과가 엇갈렸다고 짚는다. 효과는 설계와 맥락에 달려 있다. 저자들이 프롬프트를 실험 변수로 고른 이유가 여기 있다. 서론 끝에서는 결과를 미리 요약하면서 학생들이 답을 베끼고도 배움이 줄었다고 느끼지 않았다는 점을 덧붙인다.</p>
+
+<h3>Experimental Design — 실험 설계</h3>
+<p>두 튜터 모두 GPT-4를 쓴다. GPT Base의 프롬프트에는 지금 풀고 있는 연습 문제와 '튜터 역할을 하라'는 지시만 들어 있다. 학생 입장에서는 ChatGPT와 거의 같다. GPT Tutor에는 안전장치 둘이 더 붙었다. 첫째, 최종 답을 알려 주지 말고 힌트를 주라는 지시다. 둘째, 문제마다 교사가 쓴 풀이, 학생들이 자주 하는 실수, 그에 맞는 피드백을 프롬프트에 함께 넣었다.</p>
+<p>둘째 장치는 첫째 장치를 실제로 돌아가게 만든다. 원문은 설계 원칙을 프롬프트에 풀이와 함께 추천 힌트를 넣는 것이라고 요약한다. 정답을 품고 있어야 AI가 틀린 풀이로 학생을 이끌지 않는다. 학생이 어디서 자주 막히는지 알아야 쓸모 있는 힌트를 고를 수 있다. 원문 그림 1에 첫 세션 11학년 문제의 두 프롬프트가 실려 있지만 그 문구는 그림 이미지 안에 있어서 이 정리에서는 확인하지 못했다.</p>
+<p>배정은 학급 단위로 했다. 같은 반 학생이 서로 다른 도구를 쓰면 옆자리에서 화면을 들여다보며 섞이기 때문이다. 학급의 특성이 세 조건에 고르게 가도록 맞춘 뒤 그 안에서 무작위로 나눴다. 시험에서는 세 조건 모두 아무 도구도 쓰지 않으므로 연습 방식의 차이가 시험에 어떻게 남는지를 깔끔하게 볼 수 있다.</p>
+
+<h3>Main Results — 주요 결과</h3>
+<p>이 절이 논문의 몸통이다. 원문은 이전 학년 성적, 세션, 채점자, 학년, 담당 교사 같은 조건을 맞춘 뒤 세 조건을 비교한다. 점수는 정규화한 값이다. 통제 반 평균은 연습에서 <span class="num">0.284</span>, 시험에서 <span class="num">0.321</span>이었다. 앞에서 본 퍼센트는 이 평균에 견준 차이다.</p>
+<table>
+<tr><th></th><th>연습 (AI 사용)</th><th>시험 (AI 없이)</th></tr>
+<tr><td>GPT Base</td><td><span class="num">+0.137</span> → 통제 대비 +48%</td><td><span class="num">−0.054</span> → 통제 대비 −17% (통계적으로 유의)</td></tr>
+<tr><td>GPT Tutor</td><td><span class="num">+0.361</span> → 통제 대비 +127%</td><td><span class="num">−0.004</span> → 통제와 구별 안 됨</td></tr>
+</table>
+<p>읽는 법은 이렇다. GPT Base 반의 시험 점수 차이 −0.054는 우연으로 보기 어려운 크기다(통계적으로 유의). 그래서 저자들은 GPT Base가 학습을 <strong>해쳤다</strong>고 말한다. GPT Tutor 반의 −0.004는 0과 다를 바 없다. 이것은 GPT Tutor가 해를 막았다는 뜻이지 더 많이 배우게 했다는 뜻은 아니다. 교과서와 필기로 공부한 반과 같은 자리에 섰을 뿐이다.</p>
+<p>GPT Tutor의 연습 점수가 +127%까지 오른 것에도 저자들의 설명이 붙어 있다. GPT Tutor 반 학생들은 자기 답이 맞는지 튜터에게 확인받을 수 있었다. 통제 반은 답을 낸 뒤에야 풀이를 볼 수 있었다. 연습 점수 차이에는 이 '채점 기회'의 차이가 섞여 있다. 연습 점수를 배움의 척도로 쓰기 어려운 또 하나의 이유다.</p>
+<p>원문은 같은 분석을 문제 단위로도 다시 했다(Problem-Level Specification). 학생 한 명의 총점이 아니라 문제 하나하나를 단위로 놓고 봐도 결과는 거의 같았다. 사전등록 때 정해 둔 단순 비교(t검정)로도 결론이 같았다고 밝힌다.</p>
+
+<h3>Student Perception — 학생들의 체감</h3>
+<p>세션이 끝날 때 설문으로 학생들이 느낀 바를 물었다. 학생들은 자기가 배운 양을 <strong>실제보다 높게</strong> 봤다. GPT Base 반 학생들은 시험을 더 못 봤는데도 그렇다고 느끼지 않았다. GPT Tutor 반 학생들은 시험을 훨씬 잘 봤다고 답했지만 실제 시험 점수는 통제 반과 같았다.</p>
+<p>저자들은 이 결과를 체감 학습과 실제 학습이 어긋난다는 선행 연구와 잇는다. 공부가 매끄럽게 풀리면 많이 배웠다고 느끼기 쉽다. 그런데 매끄러움은 대개 생각할 거리가 줄었다는 뜻이다. 교사가 "이해했니?"라고 묻고 학생의 대답을 그대로 믿으면 AI 수업에서는 더 크게 틀릴 수 있다. 설문 문항과 자세한 수치는 부록에 있어 여기서는 확인하지 못했다.</p>
+
+<h3>Heterogeneity · Grade Dispersion · Robustness Checks — 집단별 차이, 점수 격차, 견고성 점검</h3>
+<p>원문에서 세 개의 짧은 절을 한데 묶었다. 셋 다 주요 결과에 단서를 달거나 그 결과를 지키는 절이다.</p>
+<ul>
+<li><strong>집단별 차이(Heterogeneity).</strong> 학업 능력, 집안 형편, 학습 노력처럼 미리 정해 둔 기준으로 학생을 나눠 봤다. 효과는 집단에 따라 별로 다르지 않았고 시험 점수에서는 특히 그랬다. 해가 성적 낮은 학생에게만 몰린 것이 아니라는 뜻이다.</li>
+<li><strong>점수 격차(Grade Dispersion).</strong> 연습 때는 두 AI 모두 학생 간 점수 격차를 줄였다. AI가 약한 사람을 가장 많이 돕는다는 직장 연구 결과와 맞아떨어진다. 하지만 시험에서는 격차가 줄어든 흔적이 남지 않았다.</li>
+<li><strong>견고성 점검(Robustness Checks).</strong> 노트북이 늦게 도착하는 바람에 학급 세션 다섯 번은 배정된 조건대로 진행되지 못했다. 기본 분석은 실제 진행과 상관없이 처음 배정대로 묶는 의도 처치 분석(intention-to-treat)이다. 다섯 번을 빼도, 심화반을 넣어도 결론은 같았다. 조건에 따라 중간에 빠진 학생 비율이 달라지지도 않았다.</li>
+</ul>
+<p>두 번째 항목은 따로 새겨 둘 만하다. 'AI가 격차를 줄인다'는 말은 생산성 연구에서 자주 나온다. 이 논문에서는 그것이 도구를 쥐고 있을 때만 성립했다. 도구를 내려놓자 실력 격차는 그대로였다.</p>
+
+<h3>Potential Mechanism: Asking for Solutions — 가능한 원인: 답을 달라고 하기</h3>
+<p>GPT Base는 왜 학습을 해쳤을까. 저자들은 원인 후보를 둘로 놓는다. 하나는 <strong>AI의 오답</strong>이다. GPT Base가 틀린 풀이를 알려 주면 학생이 그걸 잘못 배워 시험에서도 틀린다는 설명이다. 다른 하나는 <strong>목발</strong>이다. 학생이 답을 받아 적기만 해서 문제를 붙들고 생각할 기회를 놓쳤다는 설명이다. 저자들은 뒤엣것이 주된 원인이라고 주장하고 이어지는 두 절에서 그 근거를 댄다.</p>
+
+<h3>GPT Errors vs. Student Performance — AI의 오답 탓인가</h3>
+<p>먼저 GPT Base가 얼마나 틀리는지부터 쟀다. 연습 문제 <span class="num">57</span>개를 하나씩 GPT Base에 넣고 "답이 뭐야?"라고 <span class="num">10</span>번씩 물었다. 매번 대화를 새로 시작했다. 결과는 생각보다 나빴다.</p>
+<figure>
+<svg viewBox="0 0 700 200" role="img" aria-label="GPT Base는 연습 문제에서 51퍼센트만 맞혔고 논리 오류가 42퍼센트, 계산 실수가 8퍼센트였다">
+<text x="193" y="74" font-size="15" fill="currentColor" text-anchor="middle">정답 51%</text>
+<text x="472" y="74" font-size="15" font-weight="700" fill="#d29922" text-anchor="middle">논리 오류 42%</text>
+<text x="622" y="74" font-size="15" fill="currentColor" text-anchor="middle">계산 8%</text>
+<rect x="40" y="88" width="306" height="40" fill="currentColor" opacity="0.18"/>
+<rect x="346" y="88" width="252" height="40" fill="#d29922"/>
+<rect x="598" y="88" width="48" height="40" fill="currentColor" opacity="0.55"/>
+<line x1="40" y1="140" x2="646" y2="140" stroke="currentColor" stroke-width="1"/>
+<text x="40" y="168" font-size="14" fill="currentColor">57개 문제 × 10번씩 "답이 뭐야?"</text>
+</svg>
+<figcaption>GPT Base는 이 학교 연습 문제의 절반 정도만 맞혔다. 틀린 경우는 대부분 풀이의 논리 자체가 잘못된 것이었다. 반올림 때문에 합이 100을 조금 넘는다.</figcaption>
+</figure>
+<p>GPT Base는 평균 <span class="num">51%</span>만 맞혔다. 논리 오류가 <span class="num">42%</span>, 계산 실수가 <span class="num">8%</span>였다. 오류율은 문제마다 크게 달랐다. 저자들은 이 차이를 이용해 GPT Base가 자주 틀리는 문제에서 GPT Base 반 학생들이 어떻게 됐는지를 봤다.</p>
+<p>연습에서는 뚜렷하게 손해를 봤다. GPT Base가 자주 틀리는 문제일수록 학생들의 연습 점수가 더 떨어졌다. 그런데 그 문제와 짝을 이루는 시험 문제에서는 의미 있는 하락이 보이지 않았다. AI의 오답이 연습 점수를 깎기는 했지만 시험까지 따라오지는 않았다는 이야기다. 그러니 오답만으로는 시험의 −17%를 설명하기 어렵다.</p>
+<p>더 날카로운 근거는 오류의 종류에서 나온다. 계산 실수는 학생이 한 번만 다시 계산해 봐도 잡을 수 있다. 논리 오류는 알아채기 훨씬 어렵다. 그런데 두 오류가 연습 점수를 깎은 정도가 비슷했다. 학생들이 쉬운 오류조차 걸러 내지 않았다는 뜻이고 저자들은 이것을 <strong>답을 확인 없이 베꼈다</strong>는 증거로 읽는다. 다만 원문 각주가 밝히듯 오류율이 높은 문제는 원래 더 어려운 문제이기도 해서 연습 점수 하락의 일부는 문제 난이도 탓일 수 있다.</p>
+
+<h3>Student Engagement — 학생은 AI와 어떻게 대화했나</h3>
+<p>두 번째 근거는 채팅 기록이다. 저자들은 학생이 보낸 메시지를 자연어 처리로 묶은 뒤 사람이 이름을 붙였다. 네 무리가 나왔다.</p>
+<table>
+<tr><th>메시지 종류</th><th>원문 이름</th><th>성격</th></tr>
+<tr><td>문제를 그대로 붙여 넣기</td><td>Repeat Question Text</td><td>피상적</td></tr>
+<tr><td>답을 달라고 하기</td><td>Ask for Answers</td><td>피상적</td></tr>
+<tr><td>자기가 낸 답 보여 주기</td><td>Attempted Answers</td><td>실질적</td></tr>
+<tr><td>도움 요청하기</td><td>Ask for Help</td><td>실질적</td></tr>
+</table>
+<p>한 세션에서 피상적 메시지를 하나라도 보낸 대화는 '피상적 대화'로 쳤다. 나머지는 원문 표현대로 학생이 도구와 생산적으로 주고받으며 끝까지 답을 달라고 하지 않은 대화다. 기준이 꽤 엄격하다. 한 번만 답을 달라고 해도 그 세션 대화 전체가 피상적인 쪽으로 분류된다.</p>
+<p>숫자는 앞의 그림 그대로다. 첫 세션에서 학생이 맨 처음 보낸 메시지 가운데 문제를 붙이거나 답을 달라고 한 비율은 GPT Base <span class="num">56%</span>, GPT Tutor <span class="num">42%</span>였다. 첫 세션 모든 문제의 첫 메시지로 넓히면 <span class="num">67%</span> 대 <span class="num">37%</span>로 벌어진다. 피상적 메시지가 하나도 없는 대화는 GPT Base 쪽에서는 아주 적었고 GPT Tutor 쪽에서는 훨씬 많았다. GPT Tutor 쪽에서 가장 흔한 메시지는 '자기가 낸 답 보여 주기'와 '도움 요청하기'였다.</p>
+<p>시간에 따른 변화도 있다. 문제 하나에 보낸 메시지 수는 GPT Tutor 쪽이 뚜렷하게 많았고 세션이 거듭될수록 늘었다. 학생들은 GPT Tutor와 보낸 시간도 더 길었다. 저자들은 GPT Tutor 학생들이 실질적으로 대화하는 법을 점점 익혀 갔고 그 변화가 첫 세션 안에서부터 보였다고 쓴다.</p>
+<p>저자들이 직접 붙인 단서가 하나 있다. GPT Tutor는 GPT Base와 달리 화면에 추천 질문을 띄워 주었다. 첫 메시지에서 생긴 차이는 이 기능 때문일 수도 있다고 각주에서 인정한다. '힌트만 주기'와 '좋은 질문 예시 보여 주기'의 효과가 이 실험에서는 섞여 있다는 뜻이다.</p>
+
+<h3>Discussion — 논의</h3>
+<p>저자들은 이 결과를 학생의 ChatGPT 사용과 GPT 기반 튜터 도입 모두에 대한 경고라고 부른다. 생성형 AI는 과제를 쉽게 만드는 바로 그 방식으로 과제에 필요한 기술을 깎을 수 있다. 칸 아카데미의 AI 튜터 칸미고(Khanmigo)를 시험해 본 교사들이 같은 문제를 겪었다는 신문 보도도 일화로 든다.</p>
+<p>예상되는 반론에도 답한다. 타자는 손글씨 연습을, 계산기는 암산 연습을 줄였지만 우리는 그 도구들을 받아들였다. 저자들은 ChatGPT가 두 가지 면에서 다르다고 본다. 할 수 있는 일의 폭이 훨씬 넓고 지적인 영역에 걸쳐 있다. 수많은 전문직의 바탕이 되는 수학 전반을 다룬다. 그리고 계산기와 달리 자주 틀린다. 학생들은 그 오류를 알아채지 못하거나 확인할 수고를 들이지 않았다.</p>
+<p>GPT Tutor의 안전장치는 해를 대부분 막은 것으로 보인다. 그러나 저자들은 GPT Tutor가 여전히 <strong>수동적</strong>이라고 지적한다. 학생이 물을 때만 대답한다. 사람 튜터는 먼저 캐묻는 질문을 던져 학생의 오개념을 찾아낸다. 그래서 저자들은 다음 방향을 몇 가지 제시한다.</p>
+<ul>
+<li>기존 지능형 튜터링 시스템(ITS)과 생성형 AI를 합치기</li>
+<li>일을 여러 프롬프트로 나누는 에이전트 방식. 한 프롬프트는 오개념을 찾고 다른 프롬프트는 힌트를 쓴다.</li>
+<li>학생과 교사에게 AI를 효과적으로 쓰는 법 가르치기</li>
+<li>AI가 교사를 돕게 하기. 사람 튜터를 대신하지 않고 곁에서 돕는 '코파일럿' 도구가 더 유망하다고 본다.</li>
+</ul>
+<p>마지막 문단은 한계다. 한 과목, 한 나라의 한 학교, 튜터 두 가지만 다뤘다. 실험은 생성형 AI가 아주 새로웠던 2023년 가을에 했고 그 뒤로 모델 성능은 크게 좋아졌다. 협력 학교 사정 때문에 단기 결과만 볼 수 있었다. 원인 설명은 분석에서 추론한 것이지 통제된 실험으로 검증한 것이 아니다. 각 항목이 주장을 어떻게 좁히는지는 아래 '한계' 섹션에서 다시 다룬다.</p>
+
+<h2>초등 현장에 주는 시사점</h2>
+<p>이 연구는 고등학생을 대상으로 했다. 아래에서 '옮길 수 있는 것'은 연구 설계가 직접 받쳐 주는 원리만 골랐다. 초등에 그대로 적용된다는 증거는 아니다.</p>
+<p><strong>옮길 수 있는 것</strong></p>
+<ul>
+<li><strong>AI를 연습에 쓰게 할 때는 AI 없이 푸는 확인 단계를 수업 안에 따로 둬라.</strong> 이 연구에서 도구가 있을 때와 없을 때의 점수는 반대로 움직였다. 활동지 점수나 AI 화면 속 정답률만 보면 배움을 잘못 읽게 된다.</li>
+<li><strong>학생용 AI 도구를 고를 때 '답을 바로 내주는가'부터 확인하라.</strong> 설정을 바꿀 수 있다면 교사가 정답과 풀이, 아이들이 흔히 하는 실수를 미리 넣고 힌트만 주게 하라. 이것이 GPT Tutor의 두 안전장치이고 해를 막은 쪽이다.</li>
+<li><strong>첫 질문을 어떻게 던질지 예시 문장을 칠판에 붙여 둬라.</strong> 예를 들어 "제가 이렇게 풀었는데 어디가 틀렸어요?" 같은 문장이다. 추천 질문을 띄운 GPT Tutor 쪽에서 첫 메시지로 답을 달라는 비율이 낮았다. 저자들도 이 기능이 차이를 만들었을 수 있다고 본다.</li>
+<li><strong>"이해했어요"를 그대로 믿지 마라.</strong> 두 AI 반 모두 실제보다 많이 배웠다고 느꼈다. 학생 자기 평가는 짧은 무도구 확인 문제와 짝을 지어 봐라.</li>
+<li><strong>채팅 기록을 볼 수 있다면 첫 메시지부터 훑어라.</strong> 문제를 통째로 붙였는지, 자기 답을 보냈는지가 아이가 AI를 어떻게 쓰는지 가장 빨리 보여 준다. 이 논문이 쓴 네 가지 분류를 그대로 관찰 기준으로 삼아도 된다.</li>
+</ul>
+<p><strong>이 글만으로는 아직 말할 수 없는 것</strong></p>
+<ul>
+<li>초등학생에게도 같은 크기의 손해가 나타나는지. 자기 조절력과 읽기 능력이 다른 나이대다.</li>
+<li>수학 밖의 과목, 특히 글쓰기처럼 정답이 하나가 아닌 과목에서 어떻게 되는지</li>
+<li>몇 주, 몇 달 뒤의 장기 효과. 손해가 쌓이는지 회복되는지 모른다.</li>
+<li>힌트형 AI가 배움을 <strong>늘린다</strong>는 주장. 이 연구에서 GPT Tutor는 교과서와 동률이었다.</li>
+<li>AI 사용에 익숙해진 지금 학생들과 최신 모델에서도 결과가 같을지</li>
+</ul>
+<p>덧붙여 내 판단을 적는다. 초등 교실에서는 범용 챗봇보다 교육용으로 따로 만든 AI 도구를 쓰는 경우가 많다. 범용 챗봇은 대개 이용 연령 제한이 있기 때문이다. 그렇다면 이 논문이 교사에게 주는 질문은 "AI를 쓸까 말까"보다 "우리 반이 쓰는 도구가 GPT Base 쪽인가, GPT Tutor 쪽인가"에 가깝다.</p>
+
+<h2>한계와 조심할 점</h2>
+<p><strong>저자들이 밝힌 것</strong></p>
+<ul>
+<li><strong>한 과목, 한 학교, 한 나라, 튜터 두 가지.</strong> 결과를 다른 설계의 AI 튜터나 다른 교육 환경으로 넓힐 근거는 아직 없다.</li>
+<li><strong>수학은 채점 기준이 객관적이다.</strong> 정답이 하나가 아닌 과목에서 같은 손해가 나는지는 이 연구로 말할 수 없다.</li>
+<li><strong>2023년 가을 자료다.</strong> 모델이 덜 틀리게 된 지금은 오답 문제는 줄었을 수 있다. 다만 목발 문제가 함께 줄었으리라는 보장은 없다.</li>
+<li><strong>단기 결과만 쟀다.</strong> 저자들은 목발 원리를 보면 장기 학습도 손해를 볼 것이라 추측하지만 증명된 것은 같은 날 시험까지다.</li>
+<li><strong>원인은 추론이다.</strong> '받아 적기 때문'이라는 설명은 채팅 분석에서 나온 해석이고 실험으로 직접 조작해 확인한 것이 아니다.</li>
+</ul>
+<p><strong>내가 보기에 걸리는 것</strong></p>
+<ul>
+<li><strong>GPT Tutor는 여러 장치를 한꺼번에 바꿨다.</strong> 힌트만 주기, 교사 풀이 넣기, 추천 질문 띄우기가 한 묶음이어서 무엇이 해를 막았는지 가를 수 없다.</li>
+<li><strong>시험은 연습과 짝지은 비슷한 문제였다.</strong> 이 연구가 잰 것은 바로 옆 문제로 옮겨 쓰는 힘(근전이)이고 더 먼 응용력은 재지 않았다.</li>
+<li><strong>노트북과 AI가 교실에 처음 들어온 상황이었다.</strong> 신기함 때문에 행동이 달라졌을 수 있다. 저자들이 보여 준 세션별 변화가 이 효과를 일부 덜어 준다.</li>
+<li><strong>"해를 막았다"와 "도움이 됐다"는 다르다.</strong> GPT Tutor는 시험에서 통제 반과 같았으므로 비용을 들여 도입할 근거로 쓰기에는 아직 약하다.</li>
+</ul>
+<div class="warn">PMC에 실린 이 논문에는 정정(correction) 공지가 붙어 있다(PNAS 2025년 8월, e2518204122). 정정 내용은 확인하지 못했다. 이 정리는 PMC 본문을 바탕으로 했다. 부록(SI)에 있는 프롬프트 원문, 학생-AI 대화 예시, 설문 문항은 보지 못했다. 인용하기 전에 원문 PDF와 정정 공지를 직접 확인해라.</div>
+
+<h2>어디에 놓인 글인가</h2>
+<p>이 논문은 세 흐름이 만나는 자리에 있다. 첫째는 생성형 AI가 지식노동 생산성을 높인다는 경제학·경영학 현장실험이다. 둘째는 학습에는 적당한 어려움이 필요하다는 인지심리학의 <span class="key">바람직한 어려움(desirable difficulties)</span> 논의다. 셋째는 교육공학에서 기술 도입의 효과가 기기 자체가 아니라 설계에 달렸다는 흐름이다. 이 글은 첫째 흐름이 보여 준 '당장의 성과 향상'을 인정한다. 그러면서 그 뒤에 숨은 기술 습득 비용을 둘째 흐름의 언어로 묻고 셋째 흐름의 답(설계)을 내놓는다. 맞서는 대상은 생산성 연구의 낙관을 교실로 그대로 옮기는 시각이다.</p>
+<ul>
+<li><strong>Noy &amp; Zhang (2023, Science), Brynjolfsson·Li·Raymond (2023, NBER "Generative AI at Work"), Dell'Acqua 외 (2023, "Navigating the Jagged Technological Frontier")</strong>: 생성형 AI가 업무 성과를 올리고 숙련도 낮은 사람을 더 많이 돕는다는 근거. 이 논문은 같은 현상(연습 점수 상승, 격차 축소)을 재현한 뒤 그것이 실력으로 남지 않는다는 것을 보인다.</li>
+<li><strong>Becker, <em>Human Capital</em></strong>: 기술 습득이 장기 생산성의 원천이라는 경제학의 토대. 이 논문이 '배움'을 문제 삼는 이론적 근거다.</li>
+<li><strong>FAA SAFO 13002 (2013)</strong>: 자동조종이 조종사의 수동 비행 기술을 녹슬게 한다는 항공 안전 권고. 서론의 핵심 비유다.</li>
+<li><strong>Bjork &amp; Bjork (2011), "Making things hard on yourself, but in a good way"</strong>: 바람직한 어려움. 답을 쉽게 얻으면 배움에 필요한 어려움이 사라진다는 해석의 배경이다.</li>
+<li><strong>Deslauriers 외 (2019, PNAS)</strong>: 학생이 느끼는 학습과 실제 학습이 어긋난다는 연구. '학생 체감' 결과를 해석하는 틀이다.</li>
+<li><strong>Cristia 외 (2017, 1인 1노트북 사업), Lamb &amp; Weiner (2018, LA 교육구 아이패드 보급), Escueta 외 (2020, "Upgrading Education with Technology")</strong>: 기기를 나눠 주는 것만으로는 성과가 엇갈렸다는 근거. 설계를 실험 변수로 삼은 이유다.</li>
+<li><strong>Ruan 외 (2020, 2024), Doroudi·Aleven·Brunskill (2019)</strong>: 지능형 튜터링 시스템과 학습 순서 설계 연구. 논의에서 생성형 AI와 결합할 대상으로 제시된다.</li>
+<li><strong>Wang 외 (2024, Tutor CoPilot), Singer (2023, NYT, 칸미고 보도)</strong>: AI가 사람 튜터를 돕는 방향과, AI 튜터를 써 본 교사들의 경험담. 논의의 미래 방향과 일화 근거다.</li>
+<li><strong>Frieder 외, "Mathematical Capabilities of ChatGPT"</strong>: ChatGPT가 수학에서 자주 틀린다는 근거. 51% 정답률을 해석하는 배경이다.</li>
+</ul>
+<p>다음에 읽을 것으로는 Deslauriers 외(2019)와 Bjork &amp; Bjork(2011)를 먼저 권한다. 이 논문의 해석을 받치는 두 기둥이다. 설계 쪽으로 나아가려면 Tutor CoPilot을 읽어라. 이 논문이 인용하지는 않았지만 내가 짝지어 읽기를 권하는 글도 있다. 교수 원칙에 맞춰 설계한 AI 튜터가 학습을 높였다고 보고한 Kestin 외(2025, Scientific Reports, 하버드 물리 수업)는 이 논문과 대조해 읽기 좋다. 생성형 AI가 학습자의 자기 점검을 게으르게 만든다는 Fan 외(2025, British Journal of Educational Technology)도 짝이 된다. 두 편은 내 기억에 기댄 추천이니 서지 사항을 직접 확인해라.</p></body></html>
