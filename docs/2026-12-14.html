@@ -1,0 +1,131 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>컴퓨터교육·AI교육 주간 브리핑</title><style>
+  /* Gmail은 CSS 변수(var())를 제거한다. 색은 전부 literal로 쓴다. */
+  body{font:16px/1.75 -apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic',sans-serif;
+       max-width:720px;margin:0 auto;padding:32px 20px;color:#1f2328;background:#fff;
+       word-break:keep-all}   /* 한글이 단어 중간에서 끊기지 않게 */
+  h1{font-size:1.7rem;letter-spacing:-.02em;margin:0 0 .2em}
+  h2{font-size:1.2rem;margin:2.4em 0 .8em;padding-bottom:.35em;border-bottom:2px solid #d8dee4}
+  li{margin:.45em 0}
+  strong{font-weight:650;color:#0b1117}
+  a{color:#0969da}
+  table{border-collapse:collapse;width:100%;font-size:.94em}
+  td,th{border:1px solid #d8dee4;padding:7px 11px;text-align:left}
+  th{background:#f6f8fa}
+
+  /* 본문에서 쓰는 강조 */
+  .key{background:#fff3c4;padding:0 .18em;border-radius:2px}          /* 형광펜 */
+  .num{font-family:ui-monospace,Consolas,monospace;font-size:.92em;color:#57606a}
+  .callout{border-left:4px solid #0969da;background:#f2f7fd;padding:.9em 1.1em;
+           margin:1.5em 0;border-radius:0 6px 6px 0}
+  .warn{border-left:4px solid #bf8700;background:#fff8e6;padding:.9em 1.1em;
+        margin:1.5em 0;border-radius:0 6px 6px 0}
+
+  figure{margin:1.9em 0;text-align:center}
+  figure svg{max-width:100%;height:auto}
+  figcaption{font-size:.88em;color:#57606a;margin-top:.7em;text-align:center}
+
+  @media (prefers-color-scheme:dark){
+    body{background:#0d1117;color:#e6edf3}
+    h2{border-color:#30363d} strong{color:#fff} a{color:#58a6ff}
+    td,th{border-color:#30363d} th{background:#161b22}
+    .key{background:#4a3a00;color:#ffe9a8}
+    .callout{background:#0d1d2e;border-color:#388bfd}
+    .warn{background:#2b2100;border-color:#d29922}
+    .num,figcaption{color:#9198a1}
+  }
+
+  /* 브라우저 Ctrl+P -> PDF 저장용 */
+  @page{margin:2cm}
+  @media print{
+    body{background:#fff;color:#000;max-width:none;padding:0}
+    a{color:#000;text-decoration:underline}
+    figure,li,tr{break-inside:avoid} h2{break-after:avoid}
+  }
+</style></head><body><h1>컴퓨터교육·AI교육 주간 브리핑</h1><p style="color:#666">2026-12-14</p><p style="font-size:.9em"><a href="https://cyeons.github.io/cia_research/2026-12-14.html">웹에서 보기 / PDF로 저장</a></p><h2>이번 주 흐름</h2>
+<p>이번 주 급상승 토픽 중 초등 컴퓨터·AI 교육 연구 맥락에서 주목할 만한 흐름은 다음과 같습니다.</p>
+<ul>
+  <li><strong>scaffolding (상승도 5.7배, 주간 8건)</strong>: 학습자 맞춤형 지원 전략으로서의 스캐폴딩이 강하게 부각되었습니다. 이번 주 국내외 연구에서 인공지능 기반 학습 시스템 설계 시 인지적 전환점에 맞춘 스캐폴딩 전략이나 초등 수학 적응형 학습 지원 메커니즘으로 빈번히 다뤄졌습니다.</li>
+  <li><strong>educational robotics (상승도 3.7배, 주간 10건)</strong>: 연간 모수(140건)가 충분히 뒷받침되는 실질적 상승세입니다. 피지컬 컴퓨팅 및 초등 실과·진로 교육과 연계된 로봇 프로그래밍 교육 연구가 꾸준히 집중되고 있습니다.</li>
+  <li><strong>teacher workload (상승도 4.0배, 주간 3건)</strong>: 연간 출현 수가 39건에 불과해 주간 3건만으로 지표가 튄 통계적 변동(소표본 착시) 가능성이 큽니다. 다만 신규 초록에서 생성형 AI 도입에 따른 교사의 반복 업무 경감과 수업 설계로의 역할 재조정 맥락이 확인되어 정성적 연관성은 유효합니다.</li>
+  <li><strong>blended learning (상승도 5.8배, 주간 3건)</strong>: 수치상 상승도는 가장 높으나, 연간 빈도(27건)가 매우 작아 우연한 몰림 현상일 가능성이 높습니다. 언플러그드 활동과 플러그드 활동을 교차하는 혼합형 컴퓨팅 사고력 수업 모델 연구가 일부 반영되었습니다.</li>
+</ul>
+
+<h2>큰 그림 — 리뷰·메타분석</h2>
+<p>최근 30일간 발표된 고찰 논문 중 검증 기준과 학술적 신뢰도가 갖춰진 초등 대상 연구 2편입니다.</p>
+<ul>
+  <li>
+    <p>
+      <a href="https://ijlter.org/index.php/ijlter/article/download/19267/pdf_1">Artificial Intelligence in Primary Mathematics Learning: Tools, Outcomes, and Pedagogical Strategies—A Systematic Review (2019–2026)</a> — International Journal of Learning Teaching and Educational Research, 2026, 인용 0회<br>
+      <strong>무엇을 정리했나</strong>: 2019년부터 2026년까지 주요 학술 DB(Scopus, WoS, ERIC 등)에서 검색된 615편 중 적격성 평가를 통과한 초등 수학 AI 활용 연구 19편을 PRISMA 지침에 따라 분석했습니다. 초등 수학에서는 지능형 튜터링 시스템(ITS)과 즉각적 피드백이 학업 성취에 긍정적 영향을 미치지만, 단순 도구 도입보다는 교사의 수업 내 매개와 스캐폴딩 전략이 효과를 결정짓는 핵심 요인이라고 결론지었습니다.
+    </p>
+  </li>
+  <li>
+    <p>
+      <a href="https://doi.org/10.3390/educsci16122031">Mapping Cyberbullying and Digital Risks Among Primary School Students: A Systematic Review of Forms, Assessment Methods, and Preventive Interventions (2020–2025)</a> — Education Sciences, 2026, 인용 0회<br>
+      <strong>무엇을 정리했나</strong>: 초등학생(6~12세) 대상 디지털 위험 및 사이버불링 실증 연구 47편을 Scopus DB에서 선별하여 측정 도구와 예방 중재 효과를 종합했습니다. 디지털 지식이나 공감도 향상이 실제 사이버 괴롭힘 행동 감소로 직접 이어지지 않음을 확인하며, 단순 설문 조사를 넘어 발달 수준에 맞춘 행동 관찰 기반의 다면적 평가와 학교 차원의 실천적 예방이 필수적이라고 짚었습니다.
+    </p>
+  </li>
+</ul>
+
+<h2>읽을 만한 논문 5편</h2>
+<p>초등 교실 실천성을 기준으로 선별된 3편입니다. (웰빙·안전 갈래는 기준 통과작이 없어 제외되었습니다.)</p>
+<ul>
+  <li>
+    <p>
+      <a href="https://doi.org/10.21125/iceri.2026.1158">TEACHING COMPUTATIONAL THINKING WITHOUT CODING: AN ITERATIVE INSTRUCTIONAL MODEL FOR ELEMENTARY CLASSROOMS</a> (유료·도서관 프록시 필요) — ICERI proceedings, 2026<br>
+      <strong>쉽게 말하면</strong>: 코딩 프로그램이나 컴퓨터 없이 초등학생에게 컴퓨팅 사고력을 가르치는 방법을 찾기 위해 '정의-설계-테스트-수정(DDTR)'이라는 4단계 순환 모형을 수업에 적용했습니다. 복잡한 디지털 기기를 다루지 않고도 분해, 추상화, 패턴 인식 같은 핵심 사고 과정을 교과 활동 속에서 충분히 연습할 수 있음을 보여주었습니다.<br>
+      <strong>교실에 주는 시사점</strong>: 기기 인프라가 부족하거나 코딩 언어 지도가 부담스러운 초등 교사가 교과 수업(수학, 과학 등) 안에서 언플러그드 방식으로 알고리즘적 사고를 유도하는 단계별 활동을 설계할 수 있습니다. 다만 실증 데이터가 아닌 개념적 수업 모형 제안 연구이므로 실제 학업 성취 향상도는 현장 검증이 필요합니다.
+    </p>
+  </li>
+  <li>
+    <p>
+      <a href="https://doi.org/10.14333/kjte.2026.42.6.32">Changes in Instructional Practices Experienced by Elementary School Teachers in the Era of Generative AI</a> (유료·도서관 프록시 필요) — Korean Journal of Teacher Education, 2026<br>
+      <strong>쉽게 말하면</strong>: 생성형 AI를 수업에 쓰는 초등교사 20명에게 교실에서 어떤 변화를 겪었는지 심층 질의를 통해 조사했습니다. 교사들은 자료 초안 작성이나 반복 업무를 AI에 맡기면서 절약된 시간을 수업 재설계와 학생별 상호작용에 투입하고 있었습니다.<br>
+      <strong>교실에 주는 시사점</strong>: 생성형 AI를 단순 수업 보조가 아닌 업무 분담 도구로 삼아, 교사는 AI 산출물의 교육적 검증과 학생과의 관계 형성에 집중하는 방향으로 수업 준비 루틴을 재편할 수 있습니다. 20명의 목적 표집을 바탕으로 한 정성 연구이므로 모든 초등 교사의 환경에 일반화하기에는 한계가 있습니다.
+    </p>
+  </li>
+  <li>
+    <p>
+      <a href="https://elibrary.kubg.edu.ua/id/eprint/62034/1/Y_Stepanenko_FPO_2026.pdf">Developing Media Literacy among Primary School Pupils within the Educational Process</a> — Borys Grinchenko Kyiv University Institutional repository, 2026<br>
+      <strong>쉽게 말하면</strong>: 초등 저학년(1~4학년)의 미디어 리터러시를 길러주고자 4주간 8차시로 구성된 통합 수업 및 미디어 워크숍을 개발해 현장에 적용했습니다. 정보 분석, 출처 확인, 윤리적 활용 등 4가지 기준에 맞춘 구체적인 활동지를 통해 어린 학생들도 정보의 진위를 비판적으로 따져보는 능력이 눈에 띄게 자랐습니다.<br>
+      <strong>교실에 주는 시사점</strong>: 초등 저학년 수준에 맞춰 개발된 진단 도구와 8차시 워크숍 활동지를 참고해, 창체나 국어 시간을 활용한 정보 판별 및 미디어 윤리 실습을 구체적으로 실행할 수 있습니다. 우크라이나 초등 교육과정(NUS) 환경에서 수행된 연구라 국내 교육과정 및 플랫폼 환경에 맞춘 일부 재구성 작업이 요구됩니다.
+    </p>
+  </li>
+</ul>
+
+<h2>이론적 배경 후보</h2>
+<p>이번 주 신규 문헌들이 공통으로 전제하고 있는 동시 인용 문헌 데이터가 집계되지 않았습니다. (자료 부족)</p>
+
+<h2>국내 동향</h2>
+<p>한국컴퓨터교육학회와 한국실과교육연구학회를 중심으로 최신 논문들이 발표되었습니다.</p>
+<ul>
+  <li><a href="https://doi.org/10.32431/kace.2026.29.11.003">인지적 전환시점 기반 다차원 스캐폴딩 문해력 학습 시스템의 설계 및 사용성 평가</a> (한국컴퓨터교육학회)</li>
+  <li><a href="https://doi.org/10.32431/kace.2026.29.11.004">거절 피드백 기반 출제 지침을 활용한 AI 문제 은행 시스템의 설계와 구현</a> (한국컴퓨터교육학회)</li>
+  <li><a href="https://doi.org/10.32431/kace.2026.29.11.007">초등학생의 디지털 격차: 생성형 AI 사용 경험과 인공지능 관심도에 따른 디지털 역량 차이</a> (한국컴퓨터교육학회)</li>
+  <li><a href="https://doi.org/10.32431/kace.2026.29.11.001">정보교육 필수화에 따른 대학 신입생의 컴퓨팅사고력 인식 분석</a> (한국컴퓨터교육학회)</li>
+  <li><a href="https://doi.org/10.32431/kace.2026.29.11.005">융합교육(STEAM) 교사용 지도서의 성취기준 반영 판정 분석: 코더 간 불일치의 발생 경계를 중심으로</a> (한국컴퓨터교육학회)</li>
+  <li><a href="https://doi.org/10.32431/kace.2026.29.11.002">초·중·고 학생의 AI 교육 요구 분석: 학교급별 비교를 중심으로</a> (한국컴퓨터교육학회)</li>
+  <li><a href="https://doi.org/10.32431/kace.2026.29.11.006">2022 개정 고등학교 인공지능 기초 교과서의 인공지능의 사회적 영향 영역에 대한 탐구적 경향 분석</a> (한국컴퓨터교육학회)</li>
+  <li><a href="https://doi.org/10.32431/kace.2026.29.11.008">퀀텀 리터러시의 재정의와 정책 제언: 일본의 ‘퀀텀 네이티브’ 육성 전략에 대한 내러티브 리뷰</a> (한국컴퓨터교육학회)</li>
+  <li><a href="https://doi.org/10.29113/skpaer.2026.32.4.06">실과 텃밭 프로젝트 수업 중 초등학생의 몰입 경험에 대한 현상학적 연구</a> (한국실과교육연구학회)</li>
+  <li><a href="https://doi.org/10.29113/skpaer.2026.32.4.09">초등학생의 환경교육·활동 경험 잠재유형과 환경역량 및 환경실천의 차이</a> (한국실과교육연구학회)</li>
+  <li><a href="https://doi.org/10.29113/skpaer.2026.32.4.11">2022 개정 가정과 교육과정의 초·중·고 학교급 간 연계성 분석</a> (한국실과교육연구학회)</li>
+  <li><a href="https://doi.org/10.29113/skpaer.2026.32.4.05">2022 개정 초등 학교자율시간용 발명 교과서의 내용체계 개발과 교육적 효용성 검증</a> (한국실과교육연구학회)</li>
+  <li><a href="https://doi.org/10.29113/skpaer.2026.32.4.03">초등학교 1~2학년(군) 대상 방과 후 활동을 위한 다문화 교수·학습 자료 개발 및 타당성 검증</a> (한국실과교육연구학회)</li>
+  <li><a href="https://doi.org/10.29113/skpaer.2026.32.4.01">초등 농업문해 정의 및 내용 체계에 관한 주제범위 문헌고찰</a> (한국실과교육연구학회)</li>
+  <li><a href="https://doi.org/10.29113/skpaer.2026.32.4.10">예비 초등교원의 실과 교과 필요성 인식 : 의미연결망분석과 질적 주제분석</a> (한국실과교육연구학회)</li>
+  <li><a href="https://doi.org/10.29113/skpaer.2026.32.4.08">새싹 채소 재배를 활용한 실과 데이터 리터러시 프로그램 개발</a> (한국실과교육연구학회)</li>
+  <li><a href="https://doi.org/10.29113/skpaer.2026.32.4.04">목재의 물리적 특성에 대한 탐구를 통한 재료 이해 : 중학교 기술·가정 교육에의 활용 가능성 탐색</a> (한국실과교육연구학회)</li>
+  <li><a href="https://doi.org/10.29113/skpaer.2026.32.4.02">초등학생의 창의적 문제해결력 함양을 위한 TRIZ 기반 로봇공학자 진로체험 프로그램 개발 및 적용</a> (한국실과교육연구학회)</li>
+  <li><a href="https://doi.org/10.29113/skpaer.2026.32.4.07">초등 실과교육에서 뜨개질 교육의 교육철학적 가치와 실천 방향</a> (한국실과교육연구학회)</li>
+</ul>
+<p>
+  국내 연구는 생성형 AI 환경에서의 초등학생 디지털 격차, 시스템 기반 다차원 스캐폴딩 등 해외 주요 관심사와 일치하는 주제가 활발히 보고되었습니다. 한편 실과 교육 분야에서는 새싹 채소 재배와 연계한 데이터 리터러시 프로그램, TRIZ 기반 로봇 공학 진로 교육 등 국내 2022 개정 교육과정의 실과 교과 맥락과 융합된 실천 연구가 두드러집니다.
+</p>
+
+<h2>KERIS 디지털교육 동향</h2>
+<p>최신호는 여전히 226호입니다.</p>
+<p>
+  <a href="https://www.keris.or.kr/common/fileDownload.do?fileKey=fe41e5ba73b40764c4b3a3ee074a6d03&dwlTy=pblcte">[통권 226호] 2026 KERIS 디지털교육 글로벌 동향 리포트</a> (13.7MB)
+</p>
+<p>정독하려면 내려받아 eli5.py에 넣으세요.</p></body></html>
